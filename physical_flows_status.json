@@ -1,12 +1,12 @@
 {
   "state": "OK",
-  "checked_at": "2026-11-29T09:04:51+00:00",
+  "checked_at": "2026-11-29T11:58:00+00:00",
   "timezone": "Europe/Sarajevo",
   "requested_first_day": "2026-10-30",
   "requested_last_day": "2026-11-29",
   "requested_delivery_days": 31,
   "unit": "MW",
-  "row_count": 4375,
+  "row_count": 4392,
   "historical_incomplete_pairs": [],
   "request_failures": [],
   "coverage": [
@@ -1273,44 +1273,44 @@
     {
       "day": "2026-11-29",
       "direction": "BA>HR",
-      "rows": 9,
+      "rows": 12,
       "complete": false,
-      "latest_end_utc": "2026-11-29T08:00:00Z"
+      "latest_end_utc": "2026-11-29T11:00:00Z"
     },
     {
       "day": "2026-11-29",
       "direction": "HR>BA",
-      "rows": 10,
+      "rows": 12,
       "complete": false,
-      "latest_end_utc": "2026-11-29T09:00:00Z"
+      "latest_end_utc": "2026-11-29T11:00:00Z"
     },
     {
       "day": "2026-11-29",
       "direction": "BA>ME",
-      "rows": 9,
+      "rows": 12,
       "complete": false,
-      "latest_end_utc": "2026-11-29T08:00:00Z"
+      "latest_end_utc": "2026-11-29T11:00:00Z"
     },
     {
       "day": "2026-11-29",
       "direction": "ME>BA",
-      "rows": 9,
+      "rows": 12,
       "complete": false,
-      "latest_end_utc": "2026-11-29T08:00:00Z"
+      "latest_end_utc": "2026-11-29T11:00:00Z"
     },
     {
       "day": "2026-11-29",
       "direction": "BA>RS",
-      "rows": 9,
+      "rows": 12,
       "complete": false,
-      "latest_end_utc": "2026-11-29T08:00:00Z"
+      "latest_end_utc": "2026-11-29T11:00:00Z"
     },
     {
       "day": "2026-11-29",
       "direction": "RS>BA",
-      "rows": 9,
+      "rows": 12,
       "complete": false,
-      "latest_end_utc": "2026-11-29T08:00:00Z"
+      "latest_end_utc": "2026-11-29T11:00:00Z"
     }
   ],
   "note": "Raw directional measurements. Today contains published completed intervals only. Net export = BA outbound minus inbound; match exact UTC interval and resolution. Missing pairs are gaps, never zero."
