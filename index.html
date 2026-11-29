@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BiH Energy Intelligence Dashboard</title>
+<style>
+:root{--gr:#125438;--gr2:#1d7a52;--bg:#eef2ef;--card:#fff;--tx:#19281f;--mut:#6a776f;--g:#1e9e63;--b:#2f6fd1;--a:#d9a000;--r:#d62828;--p:#7b5ad6;--line:#dde5e0}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.4 Segoe UI,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--tx);display:flex;min-height:100vh}
+nav{width:232px;background:var(--gr);color:#fff;padding:14px 10px 60px;position:sticky;top:0;height:100vh;overflow:auto;flex:none}
+nav h1{font-size:15px;margin:4px 8px 6px;line-height:1.25}nav h1 small{display:block;font-weight:400;color:#a9d3bf;margin-top:3px;font-size:12px}
+nav .grp{font-size:10.5px;letter-spacing:.08em;color:#82c4a3;margin:14px 10px 4px;font-weight:700}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#e3f2ea;padding:9px 12px;border-radius:7px;font-size:13.5px;cursor:pointer;margin-bottom:2px}
+nav button.on,nav button:hover{background:#28a066;color:#fff}
+nav .st{position:absolute;bottom:10px;left:12px;right:12px;font-size:11px;color:#a9d3bf;line-height:1.35}
+main{flex:1;padding:16px 20px;min-width:0}
+.page{display:none}.page.on{display:block}
+h2{margin:0 0 2px;font-size:20px}.sub{color:var(--mut);margin:0 0 12px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border-radius:10px;padding:10px 14px;border-left:4px solid var(--g)}
+.kpi span{color:var(--mut);font-size:11.5px;display:block}.kpi b{display:block;font-size:21px;margin:2px 0}.kpi i{font-style:normal;font-size:11.5px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.card{background:var(--card);border-radius:10px;padding:12px 14px;min-width:0}
+.card.w{grid-column:1/-1}.card h3{margin:0 0 4px;font-size:14px}.card p.q{margin:0 0 8px;color:var(--mut);font-size:12px}
+.ch{position:relative;height:290px}.ch.t{height:340px}.ch.map{height:540px}.ch.s{height:240px}
+select,input{font:inherit}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:8px;font-size:13px}
+.ctl input[type=number]{width:70px}
+table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600;position:sticky;top:0;background:#fff}
+.scroll{max-height:420px;overflow:auto}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tag{display:inline-block;min-width:20px;text-align:center;border-radius:4px;font-size:11px;font-weight:700;color:#fff;padding:1px 6px}
+.tag.G{background:var(--g)}.tag.Y{background:var(--a)}.tag.R{background:var(--r)}.tag.B{background:var(--b)}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:12px}
+.ins div{background:#fff;border-radius:10px;padding:10px 14px;border-top:3px solid var(--gr2);font-size:12.5px}.ins b{display:block;font-size:13px;margin-bottom:3px}
+.note{background:#fff7e0;border-left:4px solid var(--a);padding:8px 12px;border-radius:6px;margin-bottom:12px;font-size:13px}
+.btn{background:var(--gr2);color:#fff;border:0;border-radius:6px;padding:6px 12px;cursor:pointer;font-size:13px}
+.foot{color:var(--mut);font-size:11.5px;margin:6px 0 18px}
+@media(max-width:900px){body{flex-direction:column}nav{width:100%;height:auto;position:static;display:flex;flex-wrap:wrap;padding-bottom:14px}nav h1,nav .grp{width:100%}nav button{width:auto}nav .st{display:none}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<nav>
+<h1>BiH Energy Intelligence<small>Bosnia and Herzegovina, energy and grid screening</small></h1>
+<div class="grp">CONTEXT</div>
+<button data-p="p1" class="on">🏠 1. Executive Overview</button>
+<button data-p="p2">⚙ 2. Macro &amp; Concessions</button>
+<div class="grp">POWER SYSTEM</div>
+<button data-p="p3">▲ 3. Fleet &amp; Aggregators</button>
+<button data-p="p4">▦ 4. Market &amp; Capacity</button>
+<button data-p="p5">⇄ 5. Cross-Border Flows</button>
+<div class="grp">PRICES &amp; BALANCING</div>
+<button data-p="p6">✎ 6. Tariffs &amp; Balancing</button>
+<button data-p="p7">⚡ 7. NOS BiH Market</button>
+<div class="grp">GRID &amp; DEALS</div>
+<button data-p="p8">📍 8. Substation Locator</button>
+<button data-p="p9">🤝 9. RTB M&amp;A Pipeline</button>
+<div class="st" id="stat">loading...</div>
+</nav>
+<main>
+
+<section class="page on" id="p1">
+<h2>Executive Overview</h2><p class="sub">Bosnia and Herzegovina energy and grid intelligence, one screen.</p>
+<div class="kpis" id="k1"></div>
+<div class="ins" id="ins1"></div>
+<div class="grid">
+<div class="card"><h3>Green and yellow substation locator</h3><p class="q" id="loc1q"></p><div class="ch s"><canvas id="c1loc"></canvas></div><div class="ctl" style="margin-top:8px"><button class="btn" onclick="show('p8')">Open the full locator →</button></div></div>
+<div class="card"><h3>Four operational areas: transformer MVA, queued RES, free headroom</h3><div class="ch s"><canvas id="c1reg"></canvas></div></div>
+<div class="card"><h3>Licensed aggregators, traders and utilities: electricity bought, 2025 (GWh)</h3><div class="ch"><canvas id="c1agg"></canvas></div></div>
+<div class="card"><h3>End-user electricity tariffs vs the 85 EUR/MWh target</h3><div class="ch"><canvas id="c1tar"></canvas></div></div>
+</div></section>
+
+<section class="page" id="p2">
+<h2>Macro &amp; Concessions</h2><p class="sub">The country context an investor needs: size, currency, trade and the cost of a concession.</p>
+<div class="kpis" id="k2"></div>
+<div class="grid">
+<div class="card"><h3>1. Nominal GDP (USD bn) and real growth (%)</h3><div class="ch"><canvas id="c2gdp"></canvas></div></div>
+<div class="card"><h3>2. Foreign trade 2025: top exports (green) and imports (red), USD m</h3><div class="ch"><canvas id="c2trd"></canvas></div></div>
+<div class="card"><h3>3. Signed concession precedents: upfront fee, EUR per MW (log scale)</h3><div class="ch"><canvas id="c2prec"></canvas></div></div>
+<div class="card"><h3>4. 30-year fiscal drain by plant size, EUR m (Canton 10 vs HNK vs RS)</h3><div class="ch"><canvas id="c2dr"></canvas></div></div>
+<div class="card w"><h3>30-year concession showdown, 100 MW solar</h3><div class="scroll" id="t2"></div></div>
+</div></section>
+
+<section class="page" id="p3">
+<h2>Fleet &amp; Aggregators</h2><p class="sub">Who generates, how much is coming, and who trades the electricity.</p>
+<div class="kpis" id="k3"></div>
+<div class="grid">
+<div class="card"><h3>Fleet mix by technology: operating vs pipeline (MW)</h3><div class="ch"><canvas id="c3mix"></canvas></div></div>
+<div class="card"><h3>National generation share, 2025 net (GWh)</h3><div class="ch"><canvas id="c3pie"></canvas></div></div>
+<div class="card w"><h3>Licensed aggregators, traders and utilities (GWh, 2025)</h3><div class="scroll" id="t3a"></div></div>
+<div class="card w"><h3>Operating and pipeline power plants (45 plants and pools)</h3><div class="scroll" id="t3p"></div></div>
+</div></section>
+
+<section class="page" id="p4">
+<h2>Market &amp; Capacity</h2><p class="sub">Day-ahead prices of the neighbours, load, and what generates.</p>
+<div class="kpis" id="k4"></div>
+<div class="card" style="margin-bottom:12px"><div class="ctl">Day <select id="d4"></select><span class="sub" style="margin:0" id="d4i"></span></div></div>
+<div class="grid">
+<div class="card"><h3>Day-ahead price, hourly mean (EUR/MWh)</h3><p class="q">Croatia green, Montenegro blue, Serbia amber, Hungary purple. Neighbour prices, not a Bosnian tariff.</p><div class="ch"><canvas id="c4pr"></canvas></div></div>
+<div class="card"><h3>Actual load vs forecast (MW)</h3><div class="ch"><canvas id="c4ld"></canvas></div></div>
+<div class="card w"><h3>Actual generation by reported type (MW)</h3><div class="ch t"><canvas id="c4gen"></canvas></div></div>
+<div class="card"><h3>Monthly generation mix, BHAS (gross GWh)</h3><div class="ch"><canvas id="c4bh"></canvas></div></div>
+<div class="card"><h3>Notes</h3><div id="n4" style="font-size:13px"></div></div>
+</div></section>
+
+<section class="page" id="p5">
+<h2>Cross-Border Flows</h2><p class="sub">Net flows per neighbour. Positive means export from Bosnia, negative means import.</p>
+<div class="kpis" id="k5"></div>
+<div class="card" style="margin-bottom:12px"><div class="ctl">Day <select id="d5"></select></div></div>
+<div class="grid">
+<div class="card w"><h3>Net physical flows (MW)</h3><div class="ch t"><canvas id="c5ph"></canvas></div></div>
+<div class="card"><h3>Nominated capacity, net by country (MW)</h3><div class="ch"><canvas id="c5no"></canvas></div></div>
+<div class="card"><h3>Scheduled exchanges, total incl. intraday, net by country (MW)</h3><div class="ch"><canvas id="c5sc"></canvas></div></div>
+<div class="card w"><h3>NOS BiH live snapshots: net actual vs planned exchange (MW) and ACE</h3><div class="ch s"><canvas id="c5live"></canvas></div></div>
+</div></section>
+
+<section class="page" id="p6">
+<h2>Tariffs &amp; Balancing</h2><p class="sub">What power costs end users, and what the grid pays for flexibility.</p>
+<div class="kpis" id="k6"></div>
+<div class="grid">
+<div class="card"><h3>1. Factory vs household tariff by utility territory (EUR/MWh)</h3><div class="ch"><canvas id="c6ut"></canvas></div></div>
+<div class="card"><h3>Seven-year tariff surge, factories vs homes (EUR/MWh)</h3><div class="ch"><canvas id="c6sg"></canvas></div></div>
+<div class="card w"><h3>2. NOS BiH balancing prices, monthly mean (EUR/MWh)</h3><p class="q">Months NOS has not published stay empty.</p><div class="ch t"><canvas id="c6bm"></canvas></div></div>
+<div class="card w"><h3>15-minute imbalance prices (EUR/MWh)</h3><div class="ctl">Day <select id="d6"></select><span class="sub" style="margin:0" id="d6i"></span></div><div class="ch"><canvas id="c6im"></canvas></div></div>
+<div class="card"><h3>3. Reserve capacity prices (NOS BiH tender)</h3><div class="scroll" id="t6"></div></div>
+<div class="card"><h3>4. NOS BiH dispatch (MW)</h3><div class="ctl">Day <select id="d6b"></select></div><div class="ch"><canvas id="c6dp"></canvas></div></div>
+</div></section>
+
+<section class="page" id="p7">
+<h2>NOS BiH Market</h2><p class="sub">Hour by hour: what the grid called on, what it paid, and who keeps reserve ready.</p>
+<div class="kpis" id="k7"></div>
+<div class="card" style="margin-bottom:12px"><div class="ctl">Day <select id="d7"></select><span class="sub" style="margin:0" id="d7i"></span></div></div>
+<div class="grid">
+<div class="card w"><h3>1. What the grid called on, and what it paid, hour by hour</h3><p class="q">Bars: activated energy (MWh). Lines: mean imbalance price (EUR/MWh).</p><div class="ch t"><canvas id="c7h"></canvas></div></div>
+<div class="card"><h3>2. Who keeps reserve ready for the grid</h3><div class="ctl">Product <select id="p7p"></select> Year <select id="p7y"></select></div><div class="ch"><canvas id="c7pr"></canvas></div></div>
+<div class="card"><h3>3. New power plants the grid expects, MW per year</h3><div class="ch"><canvas id="c7pl"></canvas></div></div>
+<div class="card"><h3>4. Who is in the market: registered plants by type (MW)</h3><div class="ch"><canvas id="c7rg"></canvas></div></div>
+<div class="card"><h3>5. Battery (BESS) projects in the register</h3><div class="scroll" id="t7"></div></div>
+</div></section>
+
+<section class="page" id="p8">
+<h2>Substation Locator</h2><p class="sub">154 transmission substations screened against a project size. Green: free headroom already meets the target. Yellow: meets it only with a co-located battery. Red: does not.</p>
+<div class="kpis" id="k8"></div>
+<div class="card" style="margin-bottom:12px"><div class="ctl">
+<label>Target project size (MW) <input type="number" id="tg" value="50" min="1" max="400"></label>
+<label>BESS co-location (%) <input type="number" id="bs" value="20" min="0" max="100"></label>
+<label>Area <select id="op"><option value="">All</option></select></label>
+<span class="sub" style="margin:0">Effective headroom = base headroom × (1 + BESS% × 1.25). The 1.25 factor comes from the register's own rule (20% BESS adds 25%); it is an indicative assumption, not a measured value.</span>
+</div></div>
+<div class="grid">
+<div class="card w"><h3>Substation map (longitude, latitude)</h3><div class="ch map"><canvas id="c8m"></canvas></div></div>
+<div class="card w"><h3>Ranked substations</h3><div class="scroll" id="t8"></div></div>
+</div></section>
+
+<section class="page" id="p9">
+<h2>RTB M&amp;A Pipeline</h2><p class="sub">Brownfield and ready-to-build solar and battery projects that could be acquired, and why buying beats starting from zero.</p>
+<div class="kpis" id="k9"></div>
+<div class="grid">
+<div class="card"><h3>1. Top 12 acquisition targets by capacity (MW)</h3><div class="ch"><canvas id="c9t"></canvas></div></div>
+<div class="card"><h3>2. 22-step permitting and grid cost, 100 MW solar (EUR k)</h3><div class="ch"><canvas id="c9p"></canvas></div></div>
+<div class="card w"><h3>Greenfield vs ready-to-build</h3><div id="t9c"></div></div>
+<div class="card w"><h3>Acquisition register</h3><div class="ctl">Region <select id="f9"><option value="">All</option><option>FBiH</option><option>RS</option></select> Type <select id="g9"><option value="">All</option></select></div><div class="scroll" id="t9"></div></div>
+</div></section>
+
+<div class="foot" id="foot"></div>
+</main>
+<script>
+var RAW='https://raw.githubusercontent.com/georgesmichael1/bih-energy-intelligence/main/';
+</script>
+<script src="https://georgesmichael1.github.io/gr-energy-intelligence/vendor/chart.umd.min.js"></script>
+<script>
+if(!window.Chart){document.write('<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"><\/script>')}
+</script>
+<script>
+var $=function(s){return document.querySelector(s)};
+var C={hr:'#1e9e63',me:'#2f6fd1',rs:'#d9a000',hu:'#7b5ad6',red:'#d62828',grey:'#8a96a3',dk:'#125438'};
+var PAL=['#1e9e63','#2f6fd1','#d9a000','#7b5ad6','#d62828','#0aa3b5','#8a96a3','#c2570c'];
+function parseCSV(t){var rows=[],row=[],f='',q=false,i=0,n=t.length,c;
+ while(i<n){c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===','){row.push(f);f=''}
+  else if(c==='\n'){row.push(f);rows.push(row);row=[];f=''}
+  else if(c!=='\r')f+=c;
+  i++}
+ if(f.length||row.length){row.push(f);rows.push(row)}
+ var h=rows.shift().map(function(s){return s.replace(/^\ufeff/,'')}),out=new Array(rows.length);
+ for(var r=0;r<rows.length;r++){var o={},rw=rows[r];for(var k=0;k<h.length;k++)o[h[k]]=rw[k]===undefined?'':rw[k];out[r]=o}
+ return out}
+var cache={};
+function load(name){if(!cache[name])cache[name]=fetch(RAW+name,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(name+' '+r.status);return name.slice(-5)==='.json'?r.json():r.text().then(parseCSV)});return cache[name]}
+function loadAll(names){return Promise.all(names.map(load))}
+function num(x){if(x===undefined||x===null||x==='')return null;var v=parseFloat(String(x).replace(/,/g,''));return isNaN(v)?null:v}
+function first(s){var m=String(s||'').replace(/,/g,'').match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):null}
+function fmt(v,d){d=d||0;return v==null||isNaN(v)?'–':Number(v).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var charts={};
+function mk(id,type,data,opts){if(charts[id])charts[id].destroy();var el=document.getElementById(id);if(!el)return;
+ var o=Object.assign({responsive:true,maintainAspectRatio:false,spanGaps:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:11}}}}},opts||{});
+ charts[id]=new Chart(el,{type:type,data:data,options:o});return charts[id]}
+function kpis(id,arr){$(id).innerHTML=arr.map(function(k){return '<div class="kpi" style="border-left-color:'+(k[3]||'var(--g)')+'"><span>'+esc(k[0])+'</span><b>'+esc(k[1])+'</b><i>'+esc(k[2]||'')+'</i></div>'}).join('')}
+function table(el,head,rows,numCols){numCols=numCols||[];$(el).innerHTML='<table><thead><tr>'+head.map(function(h,i){return '<th class="'+(numCols.indexOf(i)>=0?'n':'')+'">'+esc(h)+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td class="'+(numCols.indexOf(i)>=0?'n':'')+'">'+(c&&c.html!==undefined?c.html:esc(c))+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>'}
+function uniq(a){return a.filter(function(v,i){return a.indexOf(v)===i})}
+function fillSel(sel,vals,cur){var s=$(sel);s.innerHTML=vals.map(function(v){return '<option value="'+esc(v)+'">'+esc(v===''?'All':v)+'</option>'}).join('');if(cur&&vals.indexOf(cur)>=0)s.value=cur;return s.value}
+var HRS=[];for(var h=0;h<24;h++)HRS.push((h<10?'0':'')+h);
+function hourlyMap(rows,dayF,hourF,valF){var m={};rows.forEach(function(r){var v=valF(r);if(v==null)return;var d=dayF(r),h=hourF(r);m[d]=m[d]||[];(m[d][h]=m[d][h]||[]).push(v)});
+ var out={};Object.keys(m).forEach(function(d){var a=[];for(var h=0;h<24;h++){var x=m[d][h];a.push(x?x.reduce(function(p,c){return p+c},0)/x.length:null)}out[d]=a});return out}
+var locDay=function(r){return r.Interval_Start_Local.slice(0,10)},locHour=function(r){return +r.Interval_Start_Local.slice(11,13)};
+var sarFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Sarajevo',hour:'2-digit',hourCycle:'h23'});
+function sarHour(u){return +sarFmt.format(new Date(u))}
+var M=null,SUBS=[],STATUS=null,pageDone={};
+
+/* ---------- master data ---------- */
+function G(sub,dom){return M.filter(function(x){return x.Subcategory_Group.indexOf(sub)>=0&&(!dom||x.Domain_Category.indexOf(dom)===0)})}
+function byName(n){return M.find(function(x){return x.Entity_Project_Indicator_Name===n})}
+function initMaster(){
+ SUBS=[];M.forEach(function(x){if(x.Domain_Category.indexOf('7.')!==0||!x.Substation_Base_MW||!/GPS:/.test(x.Location_Region_Entity))return;
+  var g=x.Location_Region_Entity.match(/GPS:\s*([\d.]+)N,\s*([\d.]+)E/);if(!g)return;
+  SUBS.push({name:x.Entity_Project_Indicator_Name.replace(/^\[[^\]]*\]\s*/,''),op:x.OP_Region_4||'',lat:+g[1],lon:+g[2],base:num(x.Substation_Base_MW),mva:num(x.Substation_MVA),q:num(x.Substation_Queued_MW),yld:num(x.Substation_PV_Yield),tier:(x.Technology_Role_Type.split('|')[1]||'').replace(/^\s*Tier \d:\s*/,'').trim()||x.Technology_Role_Type,volt:x.Technology_Role_Type.split('|')[0].trim()})});
+}
+function subClass(s,T,B){if(s.base==null)return 'R';if(s.base>=T)return 'G';if(s.base*(1+B/100*1.25)>=T)return 'Y';return 'R'}
+function tgtBess(){return [num($('#tg').value)||50,num($('#bs').value)==null?20:num($('#bs').value)]}
+
+/* ---------- navigation ---------- */
+function show(p){document.querySelectorAll('.page').forEach(function(e){e.classList.toggle('on',e.id===p)});document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.p===p)});location.hash=p;window.scrollTo(0,0);run(p)}
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){show(b.dataset.p)}});
+function run(p){if(pageDone[p]){return}pageDone[p]=true;PAGES[p]().catch(function(e){pageDone[p]=false;console.error(e);var s=$('#'+p+' .sub');if(s)s.insertAdjacentHTML('afterend','<div class="note">Could not load data for this page: '+esc(e.message)+'. Reload to retry.</div>')})}
+
+var PAGES={};
+
+/* ---------- page 1 ---------- */
+PAGES.p1=function(){return loadAll(['current_gdp.csv']).then(function(r){
+ var gdp=r[0][0],fleet=fleetRows(),inst=fleet.reduce(function(s,f){return s+(f.op||0)},0);
+ var agg=G('Wholesale').filter(function(x){return x.Domain_Category.indexOf('1.')===0});
+ var bought=agg.reduce(function(s,x){return s+(num(x.Aggregator_Bought_GWh)||0)},0);
+ var fx=byName('FX Rate  Currency Board Regime  2026 (YTD / Spot)'),mid=fx?(fx.Secondary_Value.match(/Middle:\s*([\d.]+)/)||[])[1]:null;
+ var tar=G('Table 1: 7').filter(function(x){return x.Period_Year==='2026 H1'})[0],T=tar?num(tar.EndUser_Tariff_EUR_MWh):null;
+ var tb=tgtBess(),cnt={G:0,Y:0,R:0};SUBS.forEach(function(s){cnt[subClass(s,tb[0],tb[1])]++});
+ var gd=G('Historical  Projected GDP'),g25=gd.filter(function(x){return x.Period_Year==='2025'})[0];
+ kpis('#k1',[['Nominal GDP, '+gdp.Year+' (IMF forecast)','$'+fmt(num(gdp.Value_USD_Billions),2)+' bn',g25?'2025: '+(g25.Primary_Value.match(/\$[\d.]+ Billion/)||[''])[0]:''],
+  ['BAM per 1 USD (CBBH middle rate)',mid||'–','Fixed peg: 1.95583 BAM per EUR'],
+  ['Total installed capacity',fmt(inst,0)+' MW','Operating plants and pools in the register'],
+  ['Viable substations (green + yellow)',cnt.G+cnt.Y+' of '+SUBS.length,'Target '+tb[0]+' MW, BESS '+tb[1]+'%'],
+  ['Aggregator market volume',fmt(bought,0)+' GWh','Electricity bought, 2025'],
+  ['Factory tariff vs corporate PPA',T?fmt(T,2)+' vs 85 EUR/MWh':'–',T?fmt((T/85-1)*100,0)+'% above the 85 target (2026 H1)':'']]);
+ var ins=G('Strategic Insight Pillars').filter(function(x){return /^(Grid Insight|Tariff\/PPA Insight)/.test(x.Entity_Project_Indicator_Name)}).slice(0,8);
+ $('#ins1').innerHTML=ins.map(function(x){return '<div><b>'+esc(x.Entity_Project_Indicator_Name.replace(/^[^:]*:\s*/,''))+'</b>'+esc(x.Secondary_Value)+'</div>'}).join('');
+ $('#loc1q').innerHTML='<span class="tag G">'+cnt.G+' green</span> <span class="tag Y">'+cnt.Y+' yellow</span> <span class="tag R">'+cnt.R+' red</span> at '+tb[0]+' MW with '+tb[1]+'% BESS. Change the inputs on page 8.';
+ mapChart('c1loc',tb,'');
+ var reg=G('Elektroprenos BiH 4 Operational Areas');
+ mk('c1reg','bar',{labels:reg.map(function(x){return ((x.Entity_Project_Indicator_Name.match(/(OP [A-Za-z ]+?)\s*\(/)||[])[1])||x.Entity_Project_Indicator_Name}),
+  datasets:[{label:'Transformer MVA',data:reg.map(function(x){return first((x.Secondary_Value.match(/Total MVA:\s*([\d,.]+)/)||[])[1])}),backgroundColor:C.me},
+  {label:'Operating + queued RES (MW)',data:reg.map(function(x){return first((x.Secondary_Value.match(/Queued RES:\s*([\d,.]+)/)||[])[1])}),backgroundColor:C.red},
+  {label:'Free headroom (MW)',data:reg.map(function(x){return num(x.Primary_Value)}),backgroundColor:C.hr}]});
+ var ag=agg.map(function(x){return [x.Entity_Project_Indicator_Name.replace(/\s*\(Added\)/,''),num(x.Aggregator_Bought_GWh)]}).filter(function(a){return a[1]!=null}).sort(function(a,b){return b[1]-a[1]}).slice(0,10);
+ mk('c1agg','bar',{labels:ag.map(function(a){return a[0]}),datasets:[{label:'GWh bought',data:ag.map(function(a){return a[1]}),backgroundColor:C.hr}]},{indexAxis:'y',plugins:{legend:{display:false}}});
+ tariffLadder('c1tar')})};
+function tariffLadder(id){var l=G('Table 2: PPA').filter(function(x){return x.Domain_Category.indexOf('8.')===0}).map(function(x){return [x.Entity_Project_Indicator_Name,num(x.EndUser_Tariff_EUR_MWh)||first(x.Primary_Value)]}).filter(function(a){return a[1]!=null}).sort(function(a,b){return a[1]-b[1]});
+ mk(id,'bar',{labels:l.map(function(a){return a[0]}),datasets:[{label:'EUR/MWh',data:l.map(function(a){return a[1]}),backgroundColor:l.map(function(a){return /Target/.test(a[0])?C.me:a[1]<85?C.hr:a[1]>=140?C.red:C.rs})}]},{indexAxis:'y',plugins:{legend:{display:false}}})}
+function fleetRows(){return G('Granular').map(function(x){var n=x.Entity_Project_Indicator_Name,t=x.Technology_Role_Type,pm=x.Secondary_Value.match(/([\d.]+) MW Pipeline/);
+ var cat=/Lignite|Coal/i.test(t)?'Coal':/Pumped/i.test(t)?'Pumped hydro':/Hydro/i.test(t)?'Hydro':/Solar/i.test(t)?'Solar':/Wind/i.test(t)&&!/Biomass/i.test(t)?'Wind':'Other';
+ return {name:n,tech:t,cat:cat,status:x.Status_Stage_Tier,op:/Operating/.test(x.Status_Stage_Tier)&&!/^Memo/.test(n)?num(x.Primary_Value):0,pipe:pm?+pm[1]:0,memo:/^Memo/.test(n),reg:x.Location_Region_Entity}})}
+
+/* ---------- map (pages 1 and 8) ---------- */
+function mapChart(id,tb,op){var pts={G:[],Y:[],R:[]};SUBS.forEach(function(s){if(op&&s.op!==op)return;pts[subClass(s,tb[0],tb[1])].push({x:s.lon,y:s.lat,s:s})});
+ var lab={G:'Green: base headroom meets target',Y:'Yellow: only with BESS',R:'Red: does not meet target'},col={G:C.hr,Y:C.rs,R:C.red};
+ mk(id,'scatter',{datasets:['R','Y','G'].map(function(k){return {label:lab[k],data:pts[k],backgroundColor:col[k],borderColor:'#fff',borderWidth:.5,pointRadius:id==='c8m'?6:4,pointHoverRadius:8}})},
+ {interaction:{mode:'nearest',intersect:true},scales:{x:{min:15.7,max:19.7,title:{display:id==='c8m',text:'Longitude E'}},y:{min:42.5,max:45.3,title:{display:id==='c8m',text:'Latitude N'}}},
+ plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:11}}},tooltip:{callbacks:{label:function(c){var s=c.raw.s;return [s.name+' ('+s.volt+')',s.op+', '+s.tier,'Base headroom '+fmt(s.base,1)+' MW, '+fmt(s.mva,0)+' MVA, queued '+fmt(s.q,1)+' MW']}}}}})}
+
+/* ---------- page 2 ---------- */
+PAGES.p2=function(){return Promise.resolve().then(function(){
+ var gd=G('Historical  Projected GDP');
+ mk('c2gdp','bar',{labels:gd.map(function(x){return x.Period_Year}),datasets:[{type:'bar',label:'Nominal GDP (USD bn)',data:gd.map(function(x){return first((x.Primary_Value.match(/\$([\d.]+)/)||[])[1])}),backgroundColor:C.hr,yAxisID:'y'},
+  {type:'line',label:'Real growth (%)',data:gd.map(function(x){var v=num(x.Tariff_Price_Rate_Value);return v==null?null:v*100}),borderColor:C.rs,backgroundColor:C.rs,yAxisID:'y2'}]},
+  {scales:{y:{title:{display:true,text:'USD bn'}},y2:{position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'%'}}}});
+ var ex=G('Top Merchandise Export').slice(0,8).map(function(x){return [x.Entity_Project_Indicator_Name.replace(/^Export Category:\s*/,''),num(x.Primary_Value)/1e6,1]}),
+ im=G('Top Merchandise Import').slice(0,8).map(function(x){return [x.Entity_Project_Indicator_Name.replace(/^Import Category:\s*/,''),num(x.Primary_Value)/1e6,0]}),all=ex.concat(im);
+ mk('c2trd','bar',{labels:all.map(function(a){return a[0]}),datasets:[{label:'USD m',data:all.map(function(a){return a[1]}),backgroundColor:all.map(function(a){return a[2]?C.hr:C.red})}]},{indexAxis:'y',plugins:{legend:{display:false}}});
+ var pr=G('Table 3: Certified').filter(function(x){return x.Domain_Category.indexOf('9.')===0});
+ mk('c2prec','bar',{labels:pr.map(function(x){return x.Entity_Project_Indicator_Name.replace(/^Signed Concession Precedent:\s*/,'')}),datasets:[{label:'EUR/MW upfront',data:pr.map(function(x){return num(x.Primary_Value)}),backgroundColor:pr.map(function(x){return /Canton 10/.test(x.Location_Region_Entity)?C.hr:C.rs})}]},{indexAxis:'y',scales:{x:{type:'logarithmic'}},plugins:{legend:{display:false}}});
+ var sn=G('Table 2: 30-Year').filter(function(x){return x.Domain_Category.indexOf('9.')===0});
+ function pick(x,k){var m=x.Secondary_Value.match(new RegExp(k+':\\s*([\\d.]+)M'));return m?+m[1]:null}
+ mk('c2dr','bar',{labels:sn.map(function(x){return (x.Entity_Project_Indicator_Name.match(/(\d+) MW/)||[])[1]+' MW'}),datasets:[{label:'Canton 10',data:sn.map(function(x){return pick(x,'Canton 10')}),backgroundColor:C.hr},{label:'HNK',data:sn.map(function(x){return pick(x,'HNK')}),backgroundColor:C.me},{label:'Republika Srpska',data:sn.map(function(x){return pick(x,'RS')}),backgroundColor:C.rs}]});
+ var sh=G('Showdown');
+ table('#t2',['Region','30-yr total drain (EUR m)','Upfront','Annual royalty','30-yr excl. WHT','Dividend WHT','Royalty rule'],sh.map(function(x){var s=x.Secondary_Value.split('|').map(function(t){return t.trim()});return [x.Entity_Project_Indicator_Name,fmt(num(x.Primary_Value),3),(s[0]||'').replace('Upfront: ','').replace(/;.*/,'').replace(')',')'),(s[1]||'').replace('Annual Royalty: ',''),(s[2]||'').replace('30-Yr Excl. WHT: ',''),(s[3]||'').replace('Dividend WHT: ',''),((x.Tariff_Price_Rate_Value.match(/Royalty Rule:\s*(.*)$/)||[])[1]||'')]}),[1]);
+ var g25=gd.filter(function(x){return x.Period_Year==='2025'})[0],g26=gd.filter(function(x){return /^2026/.test(x.Period_Year)})[0];
+ var te=G('Macro Merchandise').filter(function(x){return x.Entity_Project_Indicator_Name==='Total Merchandise Exports'})[0],ti=G('Macro Merchandise').filter(function(x){return /Total Merchandise Imports/.test(x.Entity_Project_Indicator_Name)})[0];
+ var e=te?first((te.Primary_Value.match(/\$([\d.]+)B/)||[])[1]):null,i2=ti?first((ti.Primary_Value.match(/\$([\d.]+)B/)||[])[1]):null;
+ var el=G('Top Merchandise Export').filter(function(x){return /Electricity/.test(x.Entity_Project_Indicator_Name)})[0],cr=byName('Sovereign Credit Ratings');
+ var c10=G('Showdown')[0];
+ kpis('#k2',[['Nominal GDP 2025 / 2026P',(g25?(g25.Primary_Value.match(/\$[\d.]+/)||[''])[0]:'')+' / '+(g26?(g26.Primary_Value.match(/\$[\d.]+/)||[''])[0]:'')+' bn',(g26?g26.Secondary_Value.split('|')[1]:'')||''],
+  ['Currency board','1.95583 BAM/EUR','Fixed peg to the euro'],
+  ['Sovereign credit',cr?(cr.Primary_Value.match(/SP:\s*B\+/)?'S&P B+ / Moody\'s B3':'–'):'–','Stable outlook'],
+  ['2025 trade balance',e!=null&&i2!=null?'-$'+fmt(i2-e,2)+' bn':'–','Exports $'+fmt(e,2)+' bn, imports $'+fmt(i2,2)+' bn'],
+  ['2025 electricity exports',el?'$'+fmt(num(el.Primary_Value)/1e6,0)+' m':'–',el?el.Secondary_Value.match(/YoY:\s*[+\-\d.]+%/)[0]:''],
+  ['30-yr 100 MW concession, Canton 10',c10?'EUR '+fmt(num(c10.Primary_Value),2)+' m':'–','Total fiscal drain incl. dividend WHT']])})};
+
+/* ---------- page 3 ---------- */
+PAGES.p3=function(){return Promise.resolve().then(function(){
+ var fl=fleetRows(),cats=['Coal','Hydro','Pumped hydro','Solar','Wind','Other'];
+ mk('c3mix','bar',{labels:cats,datasets:[{label:'Operating MW',data:cats.map(function(c){return fl.filter(function(f){return f.cat===c&&!f.memo}).reduce(function(s,f){return s+(f.op||0)},0)}),backgroundColor:C.hr},{label:'Pipeline MW',data:cats.map(function(c){return fl.filter(function(f){return f.cat===c}).reduce(function(s,f){return s+f.pipe},0)}),backgroundColor:C.rs}]},{scales:{x:{stacked:true},y:{stacked:true}}});
+ var mix=G('Annual Electricity Generation Mix');
+ mk('c3pie','doughnut',{labels:mix.map(function(x){return x.Entity_Project_Indicator_Name.replace(/^National Generation Mix:\s*/,'')}),datasets:[{data:mix.map(function(x){return num(x.Primary_Value)}),backgroundColor:PAL}]},{interaction:{mode:'nearest'}});
+ var agg=G('Wholesale').filter(function(x){return x.Domain_Category.indexOf('1.')===0}).sort(function(a,b){return (num(b.Aggregator_Bought_GWh)||0)-(num(a.Aggregator_Bought_GWh)||0)});
+ table('#t3a',['Company','Role','Bought (GWh)','Sold wholesale (GWh)','Retail (GWh)'],agg.map(function(x){return [x.Entity_Project_Indicator_Name.replace(/\s*\(Added\)/,''),x.Technology_Role_Type,fmt(num(x.Aggregator_Bought_GWh),1),fmt(num(x.Aggregator_Sold_Wholesale_GWh),1),fmt(num(x.Aggregator_Retail_GWh),1)]}),[2,3,4]);
+ table('#t3p',['Plant','Technology','Status','Operating (MW)','Pipeline (MW)'],fl.map(function(f){return [f.name,f.tech,f.status,f.memo?'':fmt(f.op,1),f.pipe?fmt(f.pipe,1):'']}),[3,4]);
+ var op=fl.reduce(function(s,f){return s+(f.op||0)},0),pi=fl.reduce(function(s,f){return s+f.pipe},0),coal=mix.filter(function(x){return /Coal/.test(x.Entity_Project_Indicator_Name)})[0],hy=mix.filter(function(x){return /Hydro/.test(x.Entity_Project_Indicator_Name)})[0];
+ var tot=mix.reduce(function(s,x){return s+(num(x.Primary_Value)||0)},0),ab=agg.reduce(function(s,x){return s+(num(x.Aggregator_Bought_GWh)||0)},0);
+ kpis('#k3',[['Total installed capacity',fmt(op,0)+' MW','Operating'],['Pipeline',fmt(pi,0)+' MW','Under construction or planned'],['2025 net generation',fmt(tot,0)+' GWh','All fuels in the national mix'],
+  ['Coal generation',coal?fmt(num(coal.Primary_Value),0)+' GWh':'–',coal?coal.Secondary_Value.match(/Share:\s*[\d.]+%/)[0].replace('Share','share'):''],['Hydro generation',hy?fmt(num(hy.Primary_Value),0)+' GWh':'–',hy?hy.Secondary_Value.match(/Share:\s*[\d.]+%/)[0].replace('Share','share'):''],['Licensed aggregator volume',fmt(ab,0)+' GWh','Electricity bought, 2025']])})};
+
+/* ---------- page 4 ---------- */
+PAGES.p4=function(){return loadAll(['regional_day_ahead_prices.csv','regional_day_ahead_prices_hr_me.csv','entsoe_actual_load.csv','entsoe_load_forecast.csv','entsoe_actual_generation.csv','Generation_Monthly.csv','status.json']).then(function(r){
+ var pr={},all=r[0].concat(r[1]);['HU','RS','HR','ME'].forEach(function(m){pr[m]=hourlyMap(all.filter(function(x){return x.Market===m}),function(x){return x.Delivery_Date},function(x){return sarHour(x.Interval_Start_UTC)},function(x){return num(x.Price_EUR_MWh)})});
+ var ld=hourlyMap(r[2],locDay,locHour,function(x){return num(x.Value_MW)}),fc=hourlyMap(r[3],locDay,locHour,function(x){return num(x.Value_MW)});
+ var gm={};r[4].forEach(function(x){var t=x.PSR_Type,k=/Hydro Pumped/.test(t)?'Pumped storage':/Hydro/.test(t)?'Hydro':/Fossil/.test(t)?'Coal':/Solar/.test(t)?'Solar':/Wind/.test(t)?'Wind':'Other renewable';(gm[k]=gm[k]||[]).push(x)});
+ var gen={};Object.keys(gm).forEach(function(k){gen[k]=hourlyMap(gm[k],locDay,locHour,function(x){return num(x.Value_MW)})});
+ var days=uniq(Object.keys(pr.HR).concat(Object.keys(pr.RS),Object.keys(ld))).sort().reverse();
+ function draw(){var d=$('#d4').value;
+  mk('c4pr','line',{labels:HRS,datasets:[['HR','Croatia',C.hr],['ME','Montenegro',C.me],['RS','Serbia',C.rs],['HU','Hungary',C.hu]].map(function(m){return {label:m[1],data:pr[m[0]][d]||[],borderColor:m[2],backgroundColor:m[2],pointRadius:2,tension:.15}})},{scales:{y:{title:{display:true,text:'EUR/MWh'}}}});
+  mk('c4ld','line',{labels:HRS,datasets:[{label:'Actual load',data:ld[d]||[],borderColor:C.hr,backgroundColor:C.hr,pointRadius:2},{label:'Load forecast (day-ahead)',data:fc[d]||[],borderColor:C.rs,backgroundColor:C.rs,borderDash:[5,4],pointRadius:0}]},{scales:{y:{title:{display:true,text:'MW'}}}});
+  var gk=['Hydro','Coal','Solar','Wind','Other renewable','Pumped storage'],gc=[C.me,'#555',C.rs,'#0aa3b5',C.hr,C.p||C.hu];
+  mk('c4gen','line',{labels:HRS,datasets:gk.map(function(k,i){return {label:k,data:(gen[k]||{})[d]||[],borderColor:gc[i],backgroundColor:gc[i]+'99',fill:true,stack:'g',pointRadius:0,borderWidth:1}})},{scales:{y:{stacked:true,title:{display:true,text:'MW'}}}});
+  var avg=function(a){var v=(a||[]).filter(function(x){return x!=null});return v.length?v.reduce(function(p,c){return p+c},0)/v.length:null};
+  $('#d4i').textContent='Empty hours mean the source has no value for them.';
+  kpis('#k4',[['Croatia day-ahead, day mean',fmt(avg(pr.HR[d]),1)+' EUR/MWh',d],['Montenegro day-ahead',fmt(avg(pr.ME[d]),1)+' EUR/MWh',d,C.me],['Serbia day-ahead',fmt(avg(pr.RS[d]),1)+' EUR/MWh',d,C.rs],['Hungary day-ahead',fmt(avg(pr.HU[d]),1)+' EUR/MWh',d,C.hu],
+   ['Mean actual load',fmt(avg(ld[d]),0)+' MW',d],['Mean solar output',fmt(avg((gen.Solar||{})[d]),0)+' MW',d,C.rs]])}
+ var dl=Object.keys(ld).sort().pop();var cur=fillSel('#d4',days,dl||days[0]);$('#d4').onchange=draw;draw();
+ var gmn=r[5].filter(function(x){return x.Gross_GWh});
+ mk('c4bh','bar',{labels:gmn.map(function(x){return x.Year+'-'+(x.Month.length<2?'0':'')+x.Month}),datasets:[{label:'Hydro',data:gmn.map(function(x){return num(x.Gross_GWh)*num(x.Hydro_pct)/100}),backgroundColor:C.me},{label:'Thermal',data:gmn.map(function(x){return num(x.Gross_GWh)*num(x.Thermal_pct)/100}),backgroundColor:'#555'},{label:'Solar and wind',data:gmn.map(function(x){return num(x.Gross_GWh)*num(x.SolarWind_pct)/100}),backgroundColor:C.rs}]},{scales:{x:{stacked:true},y:{stacked:true,title:{display:true,text:'GWh'}}}});
+ var st=r[6],gaps=(st.dataset_details.nos.verified_source_gaps||[]).map(function(g){return g.date}),nos=st.dataset_details.nos;
+ $('#n4').innerHTML='<p>NOS BiH leaves <b>planned consumption</b> blank for some past days. Those values stay empty (never zero) and are requested again on every run. Days blank at the source: <b>'+esc(gaps.join(', ')||'none')+'</b>.</p><p>Croatia has no day-ahead value for 2026-11-21 at the source. Prices are for neighbouring bidding zones, not a Bosnian wholesale price: Bosnia has no domestic day-ahead market.</p><p>Hourly values are means of the 15-minute prices where the source is 15-minute.</p>'})};
+
+/* ---------- page 5 ---------- */
+function netBy(rows,mode){var out={};['HR','ME','RS'].forEach(function(n){var ex=hourlyMap(rows.filter(function(x){return x.From_Area==='BA'&&x.To_Area===n}),locDay,locHour,function(x){return num(x.Value_MW)}),im=hourlyMap(rows.filter(function(x){return x.From_Area===n&&x.To_Area==='BA'}),locDay,locHour,function(x){return num(x.Value_MW)}),o={};
+ Object.keys(ex).forEach(function(d){if(!im[d])return;o[d]=ex[d].map(function(v,h){var w=im[d][h];return v==null||w==null?null:v-w})});out[n]=o});return out}
+PAGES.p5=function(){return loadAll(['entsoe_physical_flows.csv','entsoe_nominated_daily.csv','entsoe_scheduled_total.csv','flows_snapshots.csv']).then(function(r){
+ var ph=netBy(r[0]),no=netBy(r[1]),sc=netBy(r[2]),days=Object.keys(ph.HR).sort().reverse(),CO=[['HR','Croatia',C.hr],['ME','Montenegro',C.me],['RS','Serbia',C.rs]];
+ function lines(id,src,d){mk(id,'line',{labels:HRS,datasets:CO.map(function(c){return {label:c[1],data:src[c[0]][d]||[],borderColor:c[2],backgroundColor:c[2],pointRadius:2,tension:.1}})},{scales:{y:{title:{display:true,text:'MW (+ export / - import)'}}}})}
+ function draw(){var d=$('#d5').value;lines('c5ph',ph,d);lines('c5no',no,d);lines('c5sc',sc,d);
+  var mx=function(n){var v=(ph[n][d]||[]).filter(function(x){return x!=null});return v.length?[Math.max.apply(null,v),Math.min.apply(null,v)]:[null,null]};
+  var h=mx('HR'),m=mx('ME'),s=mx('RS');
+  kpis('#k5',[['Delivery day',d,'Physical flows'],['Peak BA to HR',fmt(h[0],0)+' MW','Export to Croatia',C.hr],['Peak HR to BA',fmt(h[1]==null?null:-h[1],0)+' MW','Import from Croatia',C.hr],['Peak BA to ME',fmt(m[0],0)+' MW','Export to Montenegro',C.me],['Peak ME to BA',fmt(m[1]==null?null:-m[1],0)+' MW','Import from Montenegro',C.me],['Peak BA to RS',fmt(s[0],0)+' MW','Export to Serbia',C.rs]])}
+ fillSel('#d5',days,days[0]);$('#d5').onchange=draw;draw();
+ var ls=r[3];mk('c5live','line',{labels:ls.map(function(x){return x.Timestamp.slice(5)}),datasets:[{label:'Net actual (MW)',data:ls.map(function(x){return num(x.Act_Net_Page)}),borderColor:C.hr,backgroundColor:C.hr,pointRadius:1},{label:'Net planned (MW)',data:ls.map(function(x){return num(x.Plan_Net_Page)}),borderColor:C.rs,backgroundColor:C.rs,pointRadius:1,borderDash:[5,4]},{label:'ACE (MW)',data:ls.map(function(x){return num(x.ACE_MW)}),borderColor:C.red,backgroundColor:C.red,pointRadius:1}]},{scales:{x:{ticks:{maxTicksLimit:10}}}})})};
+
+/* ---------- page 6 ---------- */
+PAGES.p6=function(){return loadAll(['balancing_prices_monthly.csv','nos_hourly.csv','nos_imbalance_hourly.csv']).then(function(r){
+ var ut=G('Table 3: State');
+ mk('c6ut','bar',{labels:ut.map(function(x){return x.Entity_Project_Indicator_Name.replace(/^Utility Tariff Comparison:\s*/,'')}),datasets:[{label:'Factory / commercial',data:ut.map(function(x){return num(x.EndUser_Tariff_EUR_MWh)}),backgroundColor:C.rs},{label:'Household',data:ut.map(function(x){return num(x.Household_Tariff_EUR_MWh)}),backgroundColor:C.hr}]});
+ var sg=G('Table 1: 7');
+ mk('c6sg','line',{labels:sg.map(function(x){return x.Period_Year}),datasets:[{label:'Medium industry',data:sg.map(function(x){return num(x.EndUser_Tariff_EUR_MWh)}),borderColor:C.rs,backgroundColor:C.rs},{label:'Household',data:sg.map(function(x){return num(x.Household_Tariff_EUR_MWh)}),borderColor:C.hr,backgroundColor:C.hr}]});
+ var bm=r[0],per=uniq(bm.map(function(x){return x.Period})).sort(),keys=[['AFRR_UP','aFRR up',C.hr],['AFRR_DOWN','aFRR down','#0a6b44'],['MFRR_UP','mFRR up',C.me],['MFRR_DOWN','mFRR down','#1a468f'],['IMBALANCE_SHORTAGE','Imbalance shortage',C.red],['IMBALANCE_SURPLUS','Imbalance surplus',C.rs]];
+ mk('c6bm','line',{labels:per,datasets:keys.map(function(k){return {label:k[1],data:per.map(function(p){var x=bm.find(function(y){return y.Period===p&&y.Key===k[0]});return x?num(x.Avg_Price_EUR_MWh):null}),borderColor:k[2],backgroundColor:k[2],pointRadius:2,tension:.1}})},{scales:{x:{ticks:{maxTicksLimit:14}},y:{title:{display:true,text:'EUR/MWh'}}}});
+ var t4=G('Table 4A');table('#t6',['Reserve product','Requirement','Capacity price (EUR/MW/h)'],t4.map(function(x){return [x.Entity_Project_Indicator_Name,x.Primary_Value,x.Tariff_Price_Rate_Value.replace(/\s*EUR\/MW\/h$/,'')]}));
+ var ind=G('Table 3: State').length,t1=G('Table 1: 7').filter(function(x){return x.Period_Year==='2026 H1'})[0],hh=t1?num(t1.Household_Tariff_EUR_MWh):null,cb=byName('BiH Coal Grid Power + EU CBAM Penalty'),af=G('Table 4A').filter(function(x){return /Peak/.test(x.Entity_Project_Indicator_Name)})[0];
+ var mu=G('Table 4B').filter(function(x){return /mFRR Upward/.test(x.Entity_Project_Indicator_Name)})[0],md=G('Table 4B').filter(function(x){return /mFRR Downward/.test(x.Entity_Project_Indicator_Name)})[0];
+ kpis('#k6',[['Medium industry tariff, 2026 H1',t1?fmt(num(t1.EndUser_Tariff_EUR_MWh),2)+' EUR/MWh':'–','+74% since 2020'],['Household average tariff',fmt(hh,2)+' EUR/MWh','+14% since 2020'],['Coal grid power + EU CBAM',cb?fmt(num(cb.EndUser_Tariff_EUR_MWh)||first(cb.Primary_Value),2)+' EUR/MWh':'–','CBAM certificate 82.32 EUR/t (2026-Q3)'],
+  ['aFRR peak capacity price',af?af.Tariff_Price_Rate_Value.match(/[\d.]+/)[0]+' EUR/MW/h':'–','Tender price, 06:00-24:00'],['mFRR upward mean (Sep 2026)',mu?fmt(num(mu.Primary_Value),2)+' EUR/MWh':'–','Activated balancing energy',C.me],['mFRR downward mean (Sep 2026)',md?fmt(num(md.Primary_Value),2)+' EUR/MWh':'–','Activated balancing energy',C.me]]);
+ var nd=uniq(r[1].map(function(x){return x.Date})).sort().reverse();
+ function drawD(){var d=$('#d6b').value,rr=r[1].filter(function(x){return x.Date===d}),ser=function(k){var a=[];for(var h=1;h<=24;h++){var x=rr.find(function(y){return +y.Hour===h});a.push(x?num(x[k]):null)}return a};
+  mk('c6dp','line',{labels:HRS,datasets:[{label:'Planned production',data:ser('Planned_Production_MW'),borderColor:C.hr,backgroundColor:C.hr,borderDash:[5,4],pointRadius:0},{label:'Actual production',data:ser('Actual_Production_MW'),borderColor:C.hr,backgroundColor:C.hr,pointRadius:2},{label:'Planned consumption',data:ser('Planned_Consumption_MW'),borderColor:C.rs,backgroundColor:C.rs,borderDash:[5,4],pointRadius:0},{label:'Actual consumption',data:ser('Actual_Consumption_MW'),borderColor:C.rs,backgroundColor:C.rs,pointRadius:2}]},{scales:{y:{title:{display:true,text:'MW'},beginAtZero:false}}})}
+ fillSel('#d6b',nd,nd[0]);$('#d6b').onchange=drawD;drawD();
+ return load('nos_imbalance_15min.csv').then(function(im){
+  var days=uniq(im.map(function(x){return x.Date})).sort().reverse();
+  function d15(){var d=$('#d6').value,rr=im.filter(function(x){return x.Date===d});
+   mk('c6im','line',{labels:rr.map(function(x){return x.Start}),datasets:[{label:'Shortage price',data:rr.map(function(x){return num(x.Price_Negative_EUR_MWh)}),borderColor:C.red,backgroundColor:C.red,pointRadius:0,stepped:true},{label:'Surplus price',data:rr.map(function(x){return num(x.Price_Positive_EUR_MWh)}),borderColor:C.me,backgroundColor:C.me,pointRadius:0,stepped:true}]},{scales:{x:{ticks:{maxTicksLimit:12}},y:{title:{display:true,text:'EUR/MWh'}}}});
+   $('#d6i').textContent='Latest published day is normally yesterday or earlier.'}
+  fillSel('#d6',days,days[0]);$('#d6').onchange=d15;d15()})})};
+
+/* ---------- page 7 ---------- */
+PAGES.p7=function(){return loadAll(['nos_imbalance_hourly.csv','nos_reserve_providers.csv','nos_generation_plan.csv','nos_balance_register.csv']).then(function(r){
+ var hr=r[0],days=uniq(hr.map(function(x){return x.Date})).sort().reverse();
+ function draw(){var d=$('#d7').value,rr=hr.filter(function(x){return x.Date===d}),ser=function(k){var a=[];for(var h=0;h<24;h++){var x=rr.find(function(y){return +y.Hour===h});a.push(x?num(x[k]):null)}return a};
+  mk('c7h','bar',{labels:HRS,datasets:[{type:'bar',label:'aFRR up (MWh)',data:ser('aFRR_Up_MWh'),backgroundColor:C.hr,stack:'e',yAxisID:'y'},{type:'bar',label:'aFRR down (MWh)',data:ser('aFRR_Down_MWh'),backgroundColor:'#0a6b44',stack:'e',yAxisID:'y'},{type:'bar',label:'mFRR up (MWh)',data:ser('mFRR_Up_MWh'),backgroundColor:C.me,stack:'e',yAxisID:'y'},{type:'bar',label:'mFRR down (MWh)',data:ser('mFRR_Down_MWh'),backgroundColor:'#1a468f',stack:'e',yAxisID:'y'},
+   {type:'line',label:'Shortage price (EUR/MWh)',data:ser('Shortage_Mean_EUR_MWh'),borderColor:C.red,backgroundColor:C.red,pointRadius:2,yAxisID:'y2'},{type:'line',label:'Surplus price (EUR/MWh)',data:ser('Surplus_Mean_EUR_MWh'),borderColor:C.rs,backgroundColor:C.rs,pointRadius:2,yAxisID:'y2'}]},
+   {scales:{y:{stacked:true,title:{display:true,text:'MWh'}},y2:{position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'EUR/MWh'}}}});
+  var sh=rr.map(function(x){return num(x.Shortage_Mean_EUR_MWh)}).filter(function(v){return v!=null}),su=rr.map(function(x){return num(x.Surplus_Mean_EUR_MWh)}).filter(function(v){return v!=null}),av=function(a){return a.length?a.reduce(function(p,c){return p+c},0)/a.length:null};
+  $('#d7i').textContent='Latest day published by NOS BiH: '+days[0];
+  top7(sh,su,av)}
+ var prov=r[1],yrs=uniq(prov.map(function(x){return x.Year})).sort().reverse(),prods=uniq(prov.map(function(x){return x.Product}));
+ var lastY=yrs[0],big=prov.filter(function(x){return x.Year===lastY}).sort(function(a,b){return (num(b.Delivered_MW_avg)||0)-(num(a.Delivered_MW_avg)||0)})[0],plan=r[2],reg=r[3];
+ var bess=reg.filter(function(x){return /BESS/.test(x.Type)});
+ function top7(sh,su,av){kpis('#k7',[['Shortage price, day average',fmt(av(sh),1)+' EUR/MWh','Mean of 15-minute prices',C.red],['Highest shortage price, one hour',sh.length?fmt(Math.max.apply(null,sh),1)+' EUR/MWh':'–','Hourly mean',C.red],['Surplus price, day average',fmt(av(su),1)+' EUR/MWh','Mean of 15-minute prices',C.rs],['Biggest reserve provider',big?big.Provider:'–',big?big.Product.replace('_',' ')+' '+lastY+': '+fmt(num(big.Delivered_MW_avg),1)+' MW avg':''],['New plants planned in grid plan',fmt(plan.reduce(function(s,x){return s+(num(x.MW_New)||0)},0),0)+' MW',plan[0]?plan[0].Plan_Period:''],['Battery projects (BESS) registered',String(bess.length),fmt(bess.reduce(function(s,x){return s+(num(x.MW)||0)},0),1)+' MW in the NOS register']])}
+ fillSel('#d7',days,days[0]);$('#d7').onchange=draw;draw();
+ function drawP(){var p=$('#p7p').value,y=$('#p7y').value,rr=prov.filter(function(x){return x.Product===p&&x.Year===y}).sort(function(a,b){return (num(b.Delivered_MW_avg)||0)-(num(a.Delivered_MW_avg)||0)});
+  mk('c7pr','bar',{labels:rr.map(function(x){return x.Provider}),datasets:[{label:'Average delivered MW',data:rr.map(function(x){return num(x.Delivered_MW_avg)}),backgroundColor:C.hr}]},{indexAxis:'y',plugins:{legend:{display:false}}})}
+ fillSel('#p7p',prods,prods[0]);fillSel('#p7y',yrs,yrs[0]);$('#p7p').onchange=drawP;$('#p7y').onchange=drawP;drawP();
+ var py=uniq(plan.map(function(x){return x.Year})).sort(),pt=uniq(plan.map(function(x){return x.Type}));
+ mk('c7pl','bar',{labels:py,datasets:pt.map(function(t,i){return {label:t,data:py.map(function(y){var v=plan.filter(function(x){return x.Year===y&&x.Type===t});return v.length?v.reduce(function(s,x){return s+(num(x.MW_New)||0)},0):null}),backgroundColor:PAL[i]}})},{scales:{x:{stacked:true},y:{stacked:true,title:{display:true,text:'MW'}}}});
+ var rt=uniq(reg.map(function(x){return x.Type})).filter(function(t){return t!=='Consumer'});
+ mk('c7rg','doughnut',{labels:rt,datasets:[{data:rt.map(function(t){return reg.filter(function(x){return x.Type===t}).reduce(function(s,x){return s+(num(x.MW)||0)},0)}),backgroundColor:PAL}]},{interaction:{mode:'nearest'}});
+ table('#t7',['Project','Owner','MW','MWh','Applied','Note'],bess.map(function(x){return [x.Plant.replace(/,.*$/,''),x.Owner,fmt(num(x.MW),1),fmt(num(x.MWh),1),x.Application_Date,x.Note]}),[2,3])})};
+
+/* ---------- page 8 ---------- */
+function drawP8(){var tb=tgtBess(),op=$('#op').value,list=SUBS.filter(function(s){return !op||s.op===op}),cnt={G:0,Y:0,R:0};
+ list.forEach(function(s){s.c=subClass(s,tb[0],tb[1]);s.eff=s.base==null?null:s.base*(1+tb[1]/100*1.25);cnt[s.c]++});
+ mapChart('c8m',tb,op);
+ var free=list.reduce(function(s,x){return s+(x.base||0)},0),mva=list.reduce(function(s,x){return s+(x.mva||0)},0),q=list.reduce(function(s,x){return s+(x.q||0)},0);
+ kpis('#k8',[['Substations in view',String(list.length),op||'All four operational areas'],['Total transformer capacity',fmt(mva,0)+' MVA',''],['Base free headroom',fmt(free,0)+' MW','Sum over substations in view'],['Queued RES',fmt(q,0)+' MW','Verified queue'],['Viable (green + yellow)',String(cnt.G+cnt.Y),'Target '+tb[0]+' MW, BESS '+tb[1]+'%'],['Green / yellow / red',cnt.G+' / '+cnt.Y+' / '+cnt.R,'At the inputs above']]);
+ var rk=list.slice().sort(function(a,b){return (b.eff||0)-(a.eff||0)}).slice(0,60);
+ table('#t8',['','Substation','Area','Voltage','Base headroom (MW)','With BESS (MW)','Installed MVA','Queued RES (MW)','PV yield (kWh/kWp/yr)'],rk.map(function(s){return [{html:'<span class="tag '+s.c+'">'+({G:'GREEN',Y:'YELLOW',R:'RED'}[s.c])+'</span>'},s.name,s.op,s.volt,fmt(s.base,1),fmt(s.eff,1),fmt(s.mva,0),fmt(s.q,1),fmt(s.yld,0)]}),[4,5,6,7,8])}
+PAGES.p8=function(){return Promise.resolve().then(function(){fillSel('#op',[''].concat(uniq(SUBS.map(function(s){return s.op})).sort()));['#tg','#bs','#op'].forEach(function(i){$(i).oninput=function(){drawP8();if(pageDone.p1&&charts.c1loc){var tb=tgtBess();mapChart('c1loc',tb,'')}};$(i).onchange=$(i).oninput});drawP8()})};
+
+/* ---------- page 9 ---------- */
+function rtbRows(){return G('MA Project').map(function(x){var nm=x.Entity_Project_Indicator_Name.replace(/^\[#\d+\]\s*/,'');return {name:nm,type:x.Technology_Role_Type,loc:x.Location_Region_Entity,reg:/Republika Srpska/i.test(x.Location_Region_Entity)?'RS':'FBiH',mw:num(x.Primary_Value),spec:x.Secondary_Value.split('| Land')[0].replace(/^Spec:\s*/,''),status:x.Status_Stage_Tier.split('|')[0].trim(),acq:x.Tariff_Price_Rate_Value}})}
+PAGES.p9=function(){return Promise.resolve().then(function(){
+ var rt=rtbRows(),mw=rt.reduce(function(s,x){return s+(x.mw||0)},0);
+ var bess=rt.filter(function(x){return /BESS/.test(x.type)}).length,big=rt.filter(function(x){return /Solar/.test(x.type)&&(x.mw||0)>=100}).length,fb=rt.filter(function(x){return x.reg==='FBiH'}),rs=rt.filter(function(x){return x.reg==='RS'});
+ var sm=function(a){return a.reduce(function(s,x){return s+(x.mw||0)},0)};
+ var ga=byName('Option A: Greenfield'),gb=byName('Option B: Buy Ready-to-Build (RTB) Project');
+ kpis('#k9',[['Total RTB M&A pipeline',fmt(mw,0)+' MW',rt.length+' brownfield / RTB projects'],['Standalone and hybrid BESS',String(bess),'Projects with a battery'],['Utility solar of 100 MW or more',String(big),'Projects'],['Federation BiH (FBiH)',fmt(sm(fb),0)+' MW',fb.length+' projects'],['Republika Srpska (RS)',fmt(sm(rs),0)+' MW',rs.length+' projects'],['RTB vs greenfield to COD',gb&&ga?fmt(num(gb.Primary_Value),1)+' vs '+fmt(num(ga.Primary_Value),1)+' months':'–','Buying a ready project is faster']]);
+ var top=rt.filter(function(x){return x.mw!=null}).sort(function(a,b){return b.mw-a.mw}).slice(0,12);
+ mk('c9t','bar',{labels:top.map(function(x){return x.name.slice(0,34)+' ('+x.reg+')'}),datasets:[{label:'MW',data:top.map(function(x){return x.mw}),backgroundColor:top.map(function(x){return /BESS/.test(x.type)?C.me:x.reg==='RS'?C.rs:C.hr})}]},{indexAxis:'y',plugins:{legend:{display:false}}});
+ var st=G('Table 1: 22').filter(function(x){return x.Domain_Category.indexOf('9.')===0});
+ mk('c9p','bar',{labels:st.map(function(x){return x.Entity_Project_Indicator_Name.replace(/\s*\(Steps?[^)]*\)/,'').slice(0,36)}),datasets:[{label:'Cost (EUR k)',data:st.map(function(x){return first((x.Secondary_Value.match(/EUR:\s*([\d.,]+)k/)||[])[1])}),backgroundColor:C.hr}]},{indexAxis:'y',plugins:{legend:{display:false}}});
+ table('#t9c',['Option','Total time to COD','Paperwork wait','Construction','Extra early PPA revenue','Status'],[ga,gb].filter(Boolean).map(function(x){var s=x.Secondary_Value.split('|').map(function(t){return t.trim().replace(/^[^:]*:\s*/,'')});return [x.Entity_Project_Indicator_Name,fmt(num(x.Primary_Value),1)+' months',s[0],s[1],x.Tariff_Price_Rate_Value.replace(/^\$/,'USD '),x.Status_Stage_Tier]}));
+ fillSel('#g9',[''].concat(uniq(rt.map(function(x){return x.type})).sort()));
+ function tbl(){var f=$('#f9').value,g=$('#g9').value,l=rt.filter(function(x){return(!f||x.reg===f)&&(!g||x.type===g)}).sort(function(a,b){return (b.mw||0)-(a.mw||0)});
+  table('#t9',['Project','Type','Location','MW','Stage','Acquisition status'],l.map(function(x){return [x.name,x.type,x.loc,x.mw==null?'':fmt(x.mw,1),x.status,x.acq.slice(0,140)]}),[3])}
+ $('#f9').onchange=tbl;$('#g9').onchange=tbl;tbl()})};
+
+/* ---------- boot ---------- */
+Promise.all([load('bih_data.csv'),load('status.json')]).then(function(r){M=r[0];STATUS=r[1];initMaster();
+ var st=STATUS,n=st.dataset_details.nos;
+ $('#stat').innerHTML='Last run: '+esc((st.run_finished_at||'').replace('T',' ').slice(0,16))+' UTC<br>NOS latest actual: '+esc(st.nos_latest_actual||'–')+'<br>Live flows: '+esc(st.flows_timestamp||'–');
+ $('#foot').textContent='Data refreshes with every run of the BiH workflow in the repository. Missing values are left empty, never zero. Prices in EUR.';
+ var p=(location.hash||'#p1').slice(1);show(/^p[1-9]$/.test(p)?p:'p1')}).catch(function(e){document.querySelector('main').insertAdjacentHTML('afterbegin','<div class="note">Could not load the data: '+esc(e.message)+'</div>')});
+</script>
+</body></html>
