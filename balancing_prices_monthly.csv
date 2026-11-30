@@ -569,3 +569,13 @@ Period,Key,Energy_MWh,Cost_KM,Avg_Price_EUR_MWh,Extreme_Price_EUR_MWh,Avg_Price_
 2026-09,MFRR_UP,3760.0,3268129.0,444.3842,566.0001,869.14,1107.0,,https://www.nosbih.ba/files/balansno/izvjestaji/mjeseci/202609-en-balansno-trziste-izvjestaj.pdf
 2026-09,TOTAL_DOWN,2115.0,-6405.0,-1.5492,-204.0055,-3.03,-399.0,,https://www.nosbih.ba/files/balansno/izvjestaji/mjeseci/202609-en-balansno-trziste-izvjestaj.pdf
 2026-09,TOTAL_UP,5565.0,3629267.0,333.4646,566.0001,652.2,1107.0,,https://www.nosbih.ba/files/balansno/izvjestaji/mjeseci/202609-en-balansno-trziste-izvjestaj.pdf
+2026-10,AFRR_DOWN,478.0,39497.0,42.2532,51.1292,82.64,100.0,,https://www.nosbih.ba/files/balansno/izvjestaji/mjeseci/202610-en-balansno-trziste-izvjestaj.pdf
+2026-10,AFRR_UP,1094.0,206885.0,96.6853,102.2584,189.1,200.0,,https://www.nosbih.ba/files/balansno/izvjestaji/mjeseci/202610-en-balansno-trziste-izvjestaj.pdf
+2026-10,FCR_DOWN,161.0,48734.0,155.0595,18.3707,303.27,35.93,,https://www.nosbih.ba/files/balansno/izvjestaji/mjeseci/202610-en-balansno-trziste-izvjestaj.pdf
+2026-10,FCR_UP,311.0,113596.0,186.9334,477.3779,365.61,933.67,,https://www.nosbih.ba/files/balansno/izvjestaji/mjeseci/202610-en-balansno-trziste-izvjestaj.pdf
+2026-10,IMBALANCE_SHORTAGE,17574.0,,185.6961,999.9847,363.19,1955.8,,https://www.nosbih.ba/files/balansno/izvjestaji/mjeseci/202610-en-balansno-trziste-izvjestaj.pdf
+2026-10,IMBALANCE_SURPLUS,3390.0,,24.1892,-205.028,47.31,-401.0,,https://www.nosbih.ba/files/balansno/izvjestaji/mjeseci/202610-en-balansno-trziste-izvjestaj.pdf
+2026-10,MFRR_DOWN,480.0,-183181.0,-195.2266,-205.028,-381.83,-401.0,,https://www.nosbih.ba/files/balansno/izvjestaji/mjeseci/202610-en-balansno-trziste-izvjestaj.pdf
+2026-10,MFRR_UP,5629.0,5282076.0,479.8168,999.9847,938.44,1955.8,,https://www.nosbih.ba/files/balansno/izvjestaji/mjeseci/202610-en-balansno-trziste-izvjestaj.pdf
+2026-10,TOTAL_DOWN,1118.0,-94951.0,-43.4087,-205.028,-84.9,-401.0,,https://www.nosbih.ba/files/balansno/izvjestaji/mjeseci/202610-en-balansno-trziste-izvjestaj.pdf
+2026-10,TOTAL_UP,7033.0,5602557.0,407.2798,999.9847,796.57,1955.8,,https://www.nosbih.ba/files/balansno/izvjestaji/mjeseci/202610-en-balansno-trziste-izvjestaj.pdf
