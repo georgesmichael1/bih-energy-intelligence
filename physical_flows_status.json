@@ -1,12 +1,12 @@
 {
   "state": "OK",
-  "checked_at": "2026-12-07T08:32:41+00:00",
+  "checked_at": "2026-12-07T08:37:21+00:00",
   "timezone": "Europe/Sarajevo",
   "requested_first_day": "2026-11-07",
   "requested_last_day": "2026-12-07",
   "requested_delivery_days": 31,
   "unit": "MW",
-  "row_count": 4370,
+  "row_count": 4372,
   "historical_incomplete_pairs": [],
   "request_failures": [],
   "coverage": [
@@ -1287,16 +1287,16 @@
     {
       "day": "2026-12-07",
       "direction": "BA>ME",
-      "rows": 8,
+      "rows": 9,
       "complete": false,
-      "latest_end_utc": "2026-12-07T07:00:00Z"
+      "latest_end_utc": "2026-12-07T08:00:00Z"
     },
     {
       "day": "2026-12-07",
       "direction": "ME>BA",
-      "rows": 8,
+      "rows": 9,
       "complete": false,
-      "latest_end_utc": "2026-12-07T07:00:00Z"
+      "latest_end_utc": "2026-12-07T08:00:00Z"
     },
     {
       "day": "2026-12-07",
