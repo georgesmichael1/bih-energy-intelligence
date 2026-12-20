@@ -1,9 +1,9 @@
 {
   "state": "OK",
-  "checked_at": "2026-12-19T09:15:05+00:00",
+  "checked_at": "2026-12-20T09:25:55+00:00",
   "timezone": "Europe/Sarajevo",
-  "requested_first_day": "2026-11-19",
-  "requested_last_day": "2026-12-19",
+  "requested_first_day": "2026-11-20",
+  "requested_last_day": "2026-12-20",
   "requested_delivery_days": 31,
   "unit": "MW",
   "row_count": 4376,
@@ -11,48 +11,6 @@
   "request_failures": [],
   "coverage": [
     {
-      "day": "2026-11-19",
-      "direction": "BA>HR",
-      "rows": 24,
-      "complete": true,
-      "latest_end_utc": "2026-11-19T23:00:00Z"
-    },
-    {
-      "day": "2026-11-19",
-      "direction": "HR>BA",
-      "rows": 24,
-      "complete": true,
-      "latest_end_utc": "2026-11-19T23:00:00Z"
-    },
-    {
-      "day": "2026-11-19",
-      "direction": "BA>ME",
-      "rows": 24,
-      "complete": true,
-      "latest_end_utc": "2026-11-19T23:00:00Z"
-    },
-    {
-      "day": "2026-11-19",
-      "direction": "ME>BA",
-      "rows": 24,
-      "complete": true,
-      "latest_end_utc": "2026-11-19T23:00:00Z"
-    },
-    {
-      "day": "2026-11-19",
-      "direction": "BA>RS",
-      "rows": 24,
-      "complete": true,
-      "latest_end_utc": "2026-11-19T23:00:00Z"
-    },
-    {
-      "day": "2026-11-19",
-      "direction": "RS>BA",
-      "rows": 24,
-      "complete": true,
-      "latest_end_utc": "2026-11-19T23:00:00Z"
-    },
-    {
       "day": "2026-11-20",
       "direction": "BA>HR",
       "rows": 24,
@@ -1272,45 +1230,87 @@
     },
     {
       "day": "2026-12-19",
+      "direction": "BA>HR",
+      "rows": 24,
+      "complete": true,
+      "latest_end_utc": "2026-12-19T23:00:00Z"
+    },
+    {
+      "day": "2026-12-19",
+      "direction": "HR>BA",
+      "rows": 24,
+      "complete": true,
+      "latest_end_utc": "2026-12-19T23:00:00Z"
+    },
+    {
+      "day": "2026-12-19",
+      "direction": "BA>ME",
+      "rows": 24,
+      "complete": true,
+      "latest_end_utc": "2026-12-19T23:00:00Z"
+    },
+    {
+      "day": "2026-12-19",
+      "direction": "ME>BA",
+      "rows": 24,
+      "complete": true,
+      "latest_end_utc": "2026-12-19T23:00:00Z"
+    },
+    {
+      "day": "2026-12-19",
+      "direction": "BA>RS",
+      "rows": 24,
+      "complete": true,
+      "latest_end_utc": "2026-12-19T23:00:00Z"
+    },
+    {
+      "day": "2026-12-19",
+      "direction": "RS>BA",
+      "rows": 24,
+      "complete": true,
+      "latest_end_utc": "2026-12-19T23:00:00Z"
+    },
+    {
+      "day": "2026-12-20",
       "direction": "BA>HR",
       "rows": 10,
       "complete": false,
-      "latest_end_utc": "2026-12-19T09:00:00Z"
+      "latest_end_utc": "2026-12-20T09:00:00Z"
     },
     {
-      "day": "2026-12-19",
+      "day": "2026-12-20",
       "direction": "HR>BA",
       "rows": 10,
       "complete": false,
-      "latest_end_utc": "2026-12-19T09:00:00Z"
+      "latest_end_utc": "2026-12-20T09:00:00Z"
     },
     {
-      "day": "2026-12-19",
+      "day": "2026-12-20",
       "direction": "BA>ME",
       "rows": 9,
       "complete": false,
-      "latest_end_utc": "2026-12-19T08:00:00Z"
+      "latest_end_utc": "2026-12-20T08:00:00Z"
     },
     {
-      "day": "2026-12-19",
+      "day": "2026-12-20",
       "direction": "ME>BA",
       "rows": 9,
       "complete": false,
-      "latest_end_utc": "2026-12-19T08:00:00Z"
+      "latest_end_utc": "2026-12-20T08:00:00Z"
     },
     {
-      "day": "2026-12-19",
+      "day": "2026-12-20",
       "direction": "BA>RS",
       "rows": 9,
       "complete": false,
-      "latest_end_utc": "2026-12-19T08:00:00Z"
+      "latest_end_utc": "2026-12-20T08:00:00Z"
     },
     {
-      "day": "2026-12-19",
+      "day": "2026-12-20",
       "direction": "RS>BA",
       "rows": 9,
       "complete": false,
-      "latest_end_utc": "2026-12-19T08:00:00Z"
+      "latest_end_utc": "2026-12-20T08:00:00Z"
     }
   ],
   "note": "Raw directional measurements. Today contains published completed intervals only. Net export = BA outbound minus inbound; match exact UTC interval and resolution. Missing pairs are gaps, never zero."
