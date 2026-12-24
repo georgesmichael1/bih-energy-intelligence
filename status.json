@@ -1,120 +1,118 @@
 {
   "schema_version": 2,
-  "run_finished_at": "2026-12-14T13:52:19+00:00",
+  "run_finished_at": "2026-12-24T09:58:50+00:00",
   "last_verified_date": "24 Nov 2026",
   "last_verified_date_is_legacy": true,
   "verification_note": "No whole-master verification performed; use dataset_details.",
   "rows": 488,
   "nos_source": "admin-ajax",
   "nos_fetched_at": "2026-12-14T14:50+01:00",
-  "nos_last_attempt_at": "2026-12-14T14:50+01:00",
+  "nos_last_attempt_at": "2026-12-24T10:58+01:00",
   "nos_last_successful_fetch_at": "2026-12-14T14:50+01:00",
-  "nos_days_requested": 4,
-  "nos_days_succeeded": 4,
-  "nos_days_failed": [],
-  "nos_error_counts": {},
+  "nos_days_requested": 12,
+  "nos_days_succeeded": 0,
+  "nos_days_failed": [
+    "2026-12-24 [CertificateVerifyError]: NOS dispatch 24.12.2026.: CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+    "2026-12-23 [CertificateVerifyError]: NOS dispatch 23.12.2026.: CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+    "2026-12-22 [CertificateVerifyError]: NOS dispatch 22.12.2026.: CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+    "2026-12-21 [CertificateVerifyError]: NOS dispatch 21.12.2026.: CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+    "2026-12-20 [CertificateVerifyError]: NOS dispatch 20.12.2026.: CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+    "2026-12-19 [CertificateVerifyError]: NOS dispatch 19.12.2026.: CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+    "2026-12-18 [CertificateVerifyError]: NOS dispatch 18.12.2026.: CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+    "2026-12-17 [CertificateVerifyError]: NOS dispatch 17.12.2026.: CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+    "2026-12-16 [CertificateVerifyError]: NOS dispatch 16.12.2026.: CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+    "2026-12-15 [CertificateVerifyError]: NOS dispatch 15.12.2026.: CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+    "2026-12-14 [CertificateVerifyError]: NOS dispatch 14.12.2026.: CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+    "2026-11-29 [CertificateVerifyError]: NOS dispatch 29.11.2026.: CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
+  ],
+  "nos_error_counts": {
+    "CertificateVerifyError": 12
+  },
   "nos_rows": 744,
   "nos_latest_actual": "2026-12-14 14:00",
-  "flows_timestamp": "2026-12-14 14:43",
-  "flows_checks_ok": true,
-  "flows_rows": 114,
-  "flows_last_attempt_at": "2026-12-14T14:50+01:00",
-  "flows_last_successful_fetch_at": "2026-12-14T14:50+01:00",
+  "flows_error": "Fetch failed",
   "datasets": {
-    "balancing": "OK",
+    "balancing": "FAILED: FAILED: Saved dated data retained; CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
     "fx": "OK",
     "fx_avg": "OK",
     "cbam": "OK",
     "population": "OK",
-    "bhas": "OK",
+    "bhas": "FAILED: FAILED: BHAS page unreachable: ConnectTimeout",
     "worldbank": "OK",
-    "nos": "OK",
-    "dam": "OK",
-    "flows": "OK",
+    "nos": "FAILED: FAILED: All 12 NOS day requests failed ({'CertificateVerifyError': 12}); cached CSV preserved without rewrite",
+    "dam": "FAILED: PARTIAL: Required current-day market or window days missing",
+    "flows": "FAILED: FAILED: CertificateVerifyError: NOS cross-border flows: CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
     "price_hu": "OK",
-    "price_rs": "OK",
-    "price_hr": "OK",
-    "price_me": "OK",
+    "price_rs": "FAILED: FAILED: Today auction retrieval/validation failed: ValueError; cached rows not confirmed current",
+    "price_hr": "FAILED: FAILED: Today auction retrieval/validation failed: ValueError; cached rows not confirmed current",
+    "price_me": "FAILED: FAILED: Today auction retrieval/validation failed: ValueError; cached rows not confirmed current",
     "current_gdp": "OK",
-    "nos_imbalance_15min": "OK",
+    "nos_imbalance_15min": "FAILED: FAILED: Saved data retained; SSLError: HTTPSConnectionPool(host='www.nosbih.ba', port=443): Max retries exceeded with url: /files/balansno/cijena/mjeseci/202611-en-imbalance-price.xlsx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))",
     "nos_imbalance_hourly": "OK",
-    "nos_reserve_providers": "OK",
-    "nos_balance_register": "OK",
-    "nos_generation_plan": "OK",
-    "balancing_prices_monthly": "OK"
+    "nos_reserve_providers": "FAILED: FAILED: Saved data retained; CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+    "nos_balance_register": "FAILED: FAILED: Saved data retained; CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+    "nos_generation_plan": "FAILED: FAILED: Saved data retained; CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+    "balancing_prices_monthly": "FAILED: FAILED: Saved data retained; CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
   },
   "dataset_details": {
     "balancing": {
-      "state": "OK",
-      "checked_at": "2026-12-14T13:50:39+00:00",
-      "last_attempt_at": "2026-12-14T13:50:39+00:00",
-      "detail": "Latest linked published reports, not real-time tariffs",
-      "monthly_period": "2026-10",
-      "capacity_year": "2025",
-      "source": "https://www.nosbih.ba/files/balansno/izvjestaji/mjeseci/202610-en-balansno-trziste-izvjestaj.pdf",
-      "capacity_source": "https://www.nosbih.ba/files/balansno/izvjestaji/godine/2025-en-balansno-trziste-tabele.xlsx",
-      "publication_index": "https://www.nosbih.ba/en/trziste/balansno-trziste/izvjestaji-o-balansnom-trzistu/",
-      "publication_date": null,
+      "state": "FAILED",
+      "checked_at": "2026-12-24T09:57:30+00:00",
+      "last_attempt_at": "2026-12-24T09:57:30+00:00",
+      "detail": "Saved dated data retained; CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+      "source": "https://www.nosbih.ba/en/trziste/balansno-trziste/izvjestaji-o-balansnom-trzistu/",
       "last_success_at": "2026-12-14T13:50:39+00:00"
     },
     "fx": {
       "state": "OK",
-      "checked_at": "2026-12-14T13:50:40+00:00",
-      "last_attempt_at": "2026-12-14T13:50:40+00:00",
+      "checked_at": "2026-12-24T09:57:31+00:00",
+      "last_attempt_at": "2026-12-24T09:57:31+00:00",
       "detail": "Rates and publication date read from CBBH page",
       "source": "https://cbbh.ba/CurrencyExchange/",
-      "source_date": "2026-12-12",
-      "last_success_at": "2026-12-14T13:50:40+00:00"
+      "source_date": "2026-12-24",
+      "last_success_at": "2026-12-24T09:57:31+00:00"
     },
     "fx_avg": {
       "state": "OK",
-      "checked_at": "2026-12-14T13:50:45+00:00",
-      "last_attempt_at": "2026-12-14T13:50:45+00:00",
-      "detail": "2026 YTD average from 243 ECB daily fixings",
+      "checked_at": "2026-12-24T09:57:33+00:00",
+      "last_attempt_at": "2026-12-24T09:57:33+00:00",
+      "detail": "2026 YTD average from 251 ECB daily fixings",
       "source": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=2026-01-01&format=csvdata",
-      "days": 243,
-      "avg": 1.701891,
-      "last_success_at": "2026-12-14T13:50:45+00:00"
+      "days": 251,
+      "avg": 1.705852,
+      "last_success_at": "2026-12-24T09:57:33+00:00"
     },
     "cbam": {
       "state": "OK",
-      "checked_at": "2026-12-14T13:50:45+00:00",
-      "last_attempt_at": "2026-12-14T13:50:45+00:00",
+      "checked_at": "2026-12-24T09:57:33+00:00",
+      "last_attempt_at": "2026-12-24T09:57:33+00:00",
       "detail": "Official CBAM certificate price 2026-Q3",
       "source": "https://carbonprice.co.uk/api/v1/latest",
       "period": "2026-Q3",
       "eur_per_tonne": 82.32,
-      "last_success_at": "2026-12-14T13:50:45+00:00"
+      "last_success_at": "2026-12-24T09:57:33+00:00"
     },
     "population": {
       "state": "OK",
-      "checked_at": "2026-12-14T13:50:45+00:00",
-      "last_attempt_at": "2026-12-14T13:50:45+00:00",
+      "checked_at": "2026-12-24T09:57:33+00:00",
+      "last_attempt_at": "2026-12-24T09:57:33+00:00",
       "detail": "Page values parsed",
       "source": "https://www.worldometers.info/world-population/bosnia-and-herzegovina-population/",
       "source_as_of": null,
-      "last_success_at": "2026-12-14T13:50:45+00:00"
+      "last_success_at": "2026-12-24T09:57:33+00:00"
     },
     "bhas": {
-      "state": "OK",
-      "checked_at": "2026-12-14T13:50:47+00:00",
-      "last_attempt_at": "2026-12-14T13:50:47+00:00",
-      "detail": "Headline KPIs read from BHAS page with reference periods",
+      "state": "FAILED",
+      "checked_at": "2026-12-24T09:58:07+00:00",
+      "last_attempt_at": "2026-12-24T09:58:07+00:00",
+      "detail": "BHAS page unreachable: ConnectTimeout",
       "source": "https://bhas.gov.ba/?lang=en",
-      "periods": {
-        "Population_Census_Headcount": "2013",
-        "GDP_Real_Growth_Fraction": "Q4-2025/Q4-2024",
-        "CPI_Inflation_Fraction": "IX-2026/IX-2025",
-        "Avg_Net_Wage_BAM": "VIII-2026",
-        "Imports_Goods_I_IX_Thousand_BAM": "I-IX, 2026",
-        "Exports_Goods_I_IX_Thousand_BAM": "I-IX, 2026"
-      },
       "last_success_at": "2026-12-14T13:50:47+00:00"
     },
     "worldbank": {
       "state": "OK",
-      "checked_at": "2026-12-14T13:50:47+00:00",
-      "last_attempt_at": "2026-12-14T13:50:47+00:00",
+      "checked_at": "2026-12-24T09:58:07+00:00",
+      "last_attempt_at": "2026-12-24T09:58:07+00:00",
       "detail": "Historical values, not today's observation",
       "indicators_parsed": [
         "NE.EXP.GNFS.CD",
@@ -126,20 +124,33 @@
         2020,
         2025
       ],
-      "last_success_at": "2026-12-14T13:50:47+00:00"
+      "last_success_at": "2026-12-24T09:58:07+00:00"
     },
     "nos": {
-      "state": "OK",
-      "checked_at": "2026-12-14T13:50:51+00:00",
-      "last_attempt_at": "2026-12-14T14:50+01:00",
-      "detail": "Historical requests completed; latest actual checked separately; verified source gap(s), left blank and retried every run: 2026-11-29 Planned_Consumption_MW, 2026-11-28 Planned_Consumption_MW",
+      "state": "FAILED",
+      "checked_at": "2026-12-24T09:58:30+00:00",
+      "last_attempt_at": "2026-12-24T10:58+01:00",
+      "detail": "All 12 NOS day requests failed ({'CertificateVerifyError': 12}); cached CSV preserved without rewrite",
       "latest_actual": "2026-12-14 14:00",
       "last_successful_fetch_at": "2026-12-14T14:50+01:00",
-      "days_requested": 4,
-      "days_succeeded": 4,
-      "error_counts": {},
+      "days_requested": 12,
+      "days_succeeded": 0,
+      "error_counts": {
+        "CertificateVerifyError": 12
+      },
       "retained_stale_notes": [],
-      "incomplete_days": [],
+      "incomplete_days": [
+        "2026-12-23",
+        "2026-12-22",
+        "2026-12-21",
+        "2026-12-20",
+        "2026-12-19",
+        "2026-12-18",
+        "2026-12-17",
+        "2026-12-16",
+        "2026-12-15",
+        "2026-12-14"
+      ],
       "verified_source_gaps": [
         {
           "date": "2026-11-29",
@@ -158,10 +169,10 @@
       "last_success_at": "2026-12-14T13:50:51+00:00"
     },
     "dam": {
-      "state": "OK",
-      "checked_at": "2026-12-14T13:51:58+00:00",
-      "last_attempt_at": "2026-12-14T13:51:58+00:00",
-      "detail": "Today's RS/HU/HR/ME auction curves validated; 31-day window complete",
+      "state": "PARTIAL",
+      "checked_at": "2026-12-24T09:58:43+00:00",
+      "last_attempt_at": "2026-12-24T09:58:43+00:00",
+      "detail": "Required current-day market or window days missing",
       "markets": [
         "HU",
         "RS",
@@ -174,134 +185,92 @@
       "last_success_at": "2026-12-14T13:51:58+00:00"
     },
     "flows": {
-      "state": "OK",
-      "checked_at": "2026-12-14T13:50:52+00:00",
-      "last_attempt_at": "2026-12-14T14:50+01:00",
-      "detail": "Two-hour freshness ceiling; separate from historical ENTSO-E",
+      "state": "FAILED",
+      "checked_at": "2026-12-24T09:58:31+00:00",
+      "last_attempt_at": "2026-12-24T10:58+01:00",
+      "detail": "CertificateVerifyError: NOS cross-border flows: CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+      "error_kind": "CertificateVerifyError",
       "last_successful_fetch_at": "2026-12-14T14:50+01:00",
-      "source": "https://www.nosbih.ba/en/ees/fizicki-tokovi/",
       "flows_timestamp": "2026-12-14 14:43",
-      "flows_checks_ok": true,
       "flows_rows": 114,
-      "flows_last_attempt_at": "2026-12-14T14:50+01:00",
-      "flows_last_successful_fetch_at": "2026-12-14T14:50+01:00",
+      "source": "https://www.nosbih.ba/en/ees/fizicki-tokovi/",
       "last_success_at": "2026-12-14T13:50:52+00:00"
     },
     "price_hu": {
       "state": "OK",
-      "checked_at": "2026-12-14T13:51:05+00:00",
-      "last_attempt_at": "2026-12-14T13:51:05+00:00",
-      "detail": "Today's complete auction curve fetched at run time; not instant intraday",
+      "checked_at": "2026-12-24T09:58:43+00:00",
+      "last_attempt_at": "2026-12-24T09:58:43+00:00",
+      "detail": "Today's complete auction curve fetched at run time; not instant intraday; HU day(s) from HUPX Labs: 2026-12-15,2026-12-16,2026-12-17,2026-12-18,2026-12-19,2026-12-20,2026-12-21,2026-12-22,2026-12-23,2026-12-24",
       "market": "HU",
       "product": "DAY_AHEAD",
       "source": "https://web-api.tp.entsoe.eu/api",
       "delivery_days": [
-        "2026-12-14"
+        "2026-12-24"
       ],
       "intervals": 96,
-      "fetched_at": "2026-12-14T13:50:52.508699+00:00",
-      "recovered_days": [],
+      "fetched_at": "2026-12-24T09:58:32.554837+00:00",
+      "recovered_days": [
+        "2026-12-23",
+        "2026-12-22",
+        "2026-12-21",
+        "2026-12-20",
+        "2026-12-19",
+        "2026-12-15",
+        "2026-12-18",
+        "2026-12-17",
+        "2026-12-16"
+      ],
       "source_no_data_days": [],
       "verified_source_gaps": [],
       "unavailable_reasons": {},
-      "attempted_days": [],
+      "attempted_days": [
+        "2026-12-23",
+        "2026-12-22",
+        "2026-12-21",
+        "2026-12-20",
+        "2026-12-19",
+        "2026-12-15",
+        "2026-12-18",
+        "2026-12-17",
+        "2026-12-16"
+      ],
       "deferred_days": [],
       "incomplete_days_remaining": [],
       "resolution_note": "ENTSO-E interval grid; RS hourly auction may repeat across quarter-hours",
-      "last_successful_fetch_at": "2026-12-14T13:50:52.508699+00:00",
-      "last_success_at": "2026-12-14T13:51:05+00:00"
+      "last_successful_fetch_at": "2026-12-24T09:58:32.554837+00:00",
+      "last_success_at": "2026-12-24T09:58:43+00:00"
     },
     "price_rs": {
-      "state": "OK",
-      "checked_at": "2026-12-14T13:51:17+00:00",
-      "last_attempt_at": "2026-12-14T13:51:17+00:00",
-      "detail": "Today's complete auction curve fetched at run time; not instant intraday",
+      "state": "FAILED",
+      "checked_at": "2026-12-24T09:58:43+00:00",
+      "last_attempt_at": "2026-12-24T09:58:43+00:00",
+      "detail": "Today auction retrieval/validation failed: ValueError; cached rows not confirmed current",
       "market": "RS",
-      "product": "DAY_AHEAD",
       "source": "https://web-api.tp.entsoe.eu/api",
-      "delivery_days": [
-        "2026-12-14"
-      ],
-      "intervals": 96,
-      "fetched_at": "2026-12-14T13:50:52.508699+00:00",
-      "recovered_days": [],
-      "source_no_data_days": [],
-      "verified_source_gaps": [],
-      "unavailable_reasons": {},
-      "attempted_days": [],
-      "deferred_days": [],
-      "incomplete_days_remaining": [],
-      "resolution_note": "ENTSO-E interval grid; RS hourly auction may repeat across quarter-hours",
-      "last_successful_fetch_at": "2026-12-14T13:50:52.508699+00:00",
-      "last_success_at": "2026-12-14T13:51:17+00:00"
+      "last_success_at": null
     },
     "price_hr": {
-      "state": "OK",
-      "checked_at": "2026-12-14T13:51:47+00:00",
-      "last_attempt_at": "2026-12-14T13:51:47+00:00",
-      "detail": "Today's complete auction curve fetched at run time; not instant intraday; verified source gap(s), left empty and retried every run: 2026-11-21",
+      "state": "FAILED",
+      "checked_at": "2026-12-24T09:58:43+00:00",
+      "last_attempt_at": "2026-12-24T09:58:43+00:00",
+      "detail": "Today auction retrieval/validation failed: ValueError; cached rows not confirmed current",
       "market": "HR",
-      "product": "DAY_AHEAD",
       "source": "https://web-api.tp.entsoe.eu/api",
-      "delivery_days": [
-        "2026-12-14"
-      ],
-      "intervals": 96,
-      "fetched_at": "2026-12-14T13:50:52.508699+00:00",
-      "recovered_days": [],
-      "source_no_data_days": [
-        "2026-11-21"
-      ],
-      "verified_source_gaps": [
-        {
-          "date": "2026-11-21",
-          "checked_at": "2026-11-25T05:52:00+00:00",
-          "evidence": "TP Energy Prices (TR 12.1.D), bidding zone HR 10YHR-HEP------M, 21/11/2026: \"No data found.\"; same page showed day-ahead rows for 20/11/2026",
-          "evidence_url": "https://transparency.entsoe.eu/market/energyPrices?appState=%7B%22sa%22%3A%5B%22BZN%7C10YHR-HEP------M%22%5D%2C%22st%22%3A%22BZN%22%2C%22mm%22%3Atrue%2C%22ma%22%3Afalse%2C%22sp%22%3A%22HALF%22%2C%22dt%22%3A%22TABLE%22%2C%22df%22%3A%222026-11-21%22%2C%22tz%22%3A%22CET%22%2C%22ii%22%3Anull%2C%22ps%22%3Anull%7D"
-        }
-      ],
-      "unavailable_reasons": {
-        "2026-11-21": "ValueError: No price series returned"
-      },
-      "attempted_days": [
-        "2026-11-21"
-      ],
-      "deferred_days": [],
-      "incomplete_days_remaining": [
-        "2026-11-21"
-      ],
-      "resolution_note": "ENTSO-E interval grid; RS hourly auction may repeat across quarter-hours",
-      "last_successful_fetch_at": "2026-12-14T13:50:52.508699+00:00",
-      "last_success_at": "2026-12-14T13:51:47+00:00"
+      "last_success_at": null
     },
     "price_me": {
-      "state": "OK",
-      "checked_at": "2026-12-14T13:51:58+00:00",
-      "last_attempt_at": "2026-12-14T13:51:58+00:00",
-      "detail": "Today's complete auction curve fetched at run time; not instant intraday",
+      "state": "FAILED",
+      "checked_at": "2026-12-24T09:58:43+00:00",
+      "last_attempt_at": "2026-12-24T09:58:43+00:00",
+      "detail": "Today auction retrieval/validation failed: ValueError; cached rows not confirmed current",
       "market": "ME",
-      "product": "DAY_AHEAD",
       "source": "https://web-api.tp.entsoe.eu/api",
-      "delivery_days": [
-        "2026-12-14"
-      ],
-      "intervals": 24,
-      "fetched_at": "2026-12-14T13:50:52.508699+00:00",
-      "recovered_days": [],
-      "source_no_data_days": [],
-      "verified_source_gaps": [],
-      "unavailable_reasons": {},
-      "attempted_days": [],
-      "deferred_days": [],
-      "incomplete_days_remaining": [],
-      "resolution_note": "ENTSO-E interval grid; RS hourly auction may repeat across quarter-hours",
-      "last_successful_fetch_at": "2026-12-14T13:50:52.508699+00:00",
-      "last_success_at": "2026-12-14T13:51:58+00:00"
+      "last_success_at": null
     },
     "current_gdp": {
       "state": "OK",
-      "checked_at": "2026-12-14T13:51:59+00:00",
-      "last_attempt_at": "2026-12-14T13:51:59+00:00",
+      "checked_at": "2026-12-24T09:58:43+00:00",
+      "last_attempt_at": "2026-12-24T09:58:43+00:00",
       "detail": "Annual nominal GDP, current-year IMF forecast/estimate, not a real-time observation",
       "year": 2026,
       "value_usd_billions": 37.264,
@@ -309,74 +278,57 @@
       "vintage": "World Economic Outlook (October 2026)",
       "source_modified": "2026-10-08 14:43:33",
       "source": "https://www.imf.org/external/datamapper/api/v2/NGDPD",
-      "last_success_at": "2026-12-14T13:51:59+00:00"
+      "last_success_at": "2026-12-24T09:58:43+00:00"
     },
     "nos_imbalance_15min": {
-      "state": "OK",
-      "checked_at": "2026-12-14T13:52:01+00:00",
-      "last_attempt_at": "2026-12-14T13:52:01+00:00",
-      "detail": "Published 15-minute imbalance prices from NOS BiH, KM/MWh; latest day is normally published next morning.",
-      "latest_date": "2026-12-13",
-      "days": 712,
-      "rows": 68344,
+      "state": "FAILED",
+      "checked_at": "2026-12-24T09:58:46+00:00",
+      "last_attempt_at": "2026-12-24T09:58:46+00:00",
+      "detail": "Saved data retained; SSLError: HTTPSConnectionPool(host='www.nosbih.ba', port=443): Max retries exceeded with url: /files/balansno/cijena/mjeseci/202611-en-imbalance-price.xlsx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))",
       "source": "https://www.nosbih.ba/en/trziste/balansno-trziste/cijene-debalansa/",
-      "last_success_at": "2026-12-14T13:52:01+00:00"
+      "last_success_at": null
     },
     "nos_imbalance_hourly": {
       "state": "OK",
-      "checked_at": "2026-12-14T13:52:02+00:00",
-      "last_attempt_at": "2026-12-14T13:52:02+00:00",
+      "checked_at": "2026-12-24T09:58:47+00:00",
+      "last_attempt_at": "2026-12-24T09:58:47+00:00",
       "detail": "Hourly activated aFRR/mFRR energy (sum) and imbalance prices (mean of the 15-minute prices), EUR/MWh, last 60 days. FCR is not published per hour.",
       "first_date": "2026-10-15",
       "latest_date": "2026-12-13",
       "rows": 1439,
-      "last_success_at": "2026-12-14T13:52:02+00:00"
+      "last_success_at": "2026-12-24T09:58:47+00:00"
     },
     "nos_reserve_providers": {
-      "state": "OK",
-      "checked_at": "2026-12-14T13:52:06+00:00",
-      "last_attempt_at": "2026-12-14T13:52:06+00:00",
-      "detail": "Average delivered reserve capacity (MW) per provider, annual NOS BiH tables; one value per year",
-      "first_year": 2018,
-      "latest_year": 2025,
-      "rows": 134,
+      "state": "FAILED",
+      "checked_at": "2026-12-24T09:58:48+00:00",
+      "last_attempt_at": "2026-12-24T09:58:48+00:00",
+      "detail": "Saved data retained; CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
       "source": "https://www.nosbih.ba/en/trziste/balansno-trziste/izvjestaji-o-balansnom-trzistu/",
-      "last_success_at": "2026-12-14T13:52:06+00:00"
+      "last_success_at": null
     },
     "nos_balance_register": {
-      "state": "OK",
-      "checked_at": "2026-12-14T13:52:06+00:00",
-      "last_attempt_at": "2026-12-14T13:52:06+00:00",
-      "detail": "Register of balanced users (plants, owners, MW, planned BESS) as published by NOS BiH; one block per published update, history builds from first fetch",
-      "latest_snapshot": "2026-12-01",
-      "snapshots": 2,
-      "rows_in_latest": 97,
-      "mw_unparsed": 1,
+      "state": "FAILED",
+      "checked_at": "2026-12-24T09:58:48+00:00",
+      "last_attempt_at": "2026-12-24T09:58:48+00:00",
+      "detail": "Saved data retained; CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
       "source": "https://www.nosbih.ba/en/dokumenti/registri/bilansirani-korisnici/",
-      "last_success_at": "2026-12-14T13:52:06+00:00"
+      "last_success_at": null
     },
     "nos_generation_plan": {
-      "state": "OK",
-      "checked_at": "2026-12-14T13:52:18+00:00",
-      "last_attempt_at": "2026-12-14T13:52:18+00:00",
-      "detail": "Indicative generation development plan: new balanced capacity per plant and year (MW). Plant rows add up to the plan total for every year. No storage is listed in this plan table.",
-      "plan_period": "2027-2036",
-      "plants": 44,
-      "rows": 46,
-      "installed_rows": 0,
-      "source": "https://www.nosbih.ba/files/2026/06/20260604-lat-Indikativni-plan-razvoja-proizvodnje-2027-2036.pdf",
-      "last_success_at": "2026-12-14T13:52:18+00:00"
+      "state": "FAILED",
+      "checked_at": "2026-12-24T09:58:49+00:00",
+      "last_attempt_at": "2026-12-24T09:58:49+00:00",
+      "detail": "Saved data retained; CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+      "source": "https://www.nosbih.ba/en/dokumenti/planovi/",
+      "last_success_at": null
     },
     "balancing_prices_monthly": {
-      "state": "OK",
-      "checked_at": "2026-12-14T13:52:19+00:00",
-      "last_attempt_at": "2026-12-14T13:52:19+00:00",
-      "detail": "Average and extreme price per product and month, NOS monthly reports (KM/MWh, EUR at 1.95583). Months not listed are not published or not readable.",
-      "first_period": "2022-01",
-      "latest_period": "2026-10",
-      "months": 58,
+      "state": "FAILED",
+      "checked_at": "2026-12-24T09:58:50+00:00",
+      "last_attempt_at": "2026-12-24T09:58:50+00:00",
+      "detail": "Saved data retained; CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
       "source": "https://www.nosbih.ba/en/trziste/balansno-trziste/izvjestaji-o-balansnom-trzistu/",
-      "last_success_at": "2026-12-14T13:52:19+00:00"
+      "last_success_at": null
     }
   }
 }
