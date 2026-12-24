@@ -50,6 +50,30 @@ jobs:
       - name: Run offline tests
         run: python -m unittest discover -s tests -v
 
+      # Dated workaround, see certs/README.md. nosbih.ba sends only its leaf certificate,
+      # so its chain cannot be verified from the runner. This check tells us when NOS has
+      # repaired it and the pinned intermediate below can be retired.
+      - name: Note when nosbih.ba sends its own chain again
+        continue-on-error: true
+        run: |
+          if curl -sS -o /dev/null --max-time 20 https://www.nosbih.ba/; then
+            echo "::warning::nosbih.ba now verifies with system roots alone; the pinned intermediate in certs/ can be retired"
+          fi
+
+      # Supplies the intermediate the site fails to send. Verification stays on: the bundle
+      # is the full system root store plus that one certificate, pinned by SHA-256.
+      - name: Trust the intermediate that nosbih.ba fails to send
+        run: |
+          expected="bfbc39e9fa2b84c9a92337e2344ee2381d8d3d3ae8ea75ef4e48e5807ed80c69"
+          actual=$(openssl x509 -in certs/sslcom-tls-issuing-rsa-ca-r1.pem -outform DER | sha256sum | cut -d' ' -f1)
+          if [ "$actual" != "$expected" ]; then
+            echo "::error::pinned NOS intermediate certificate changed (sha256 $actual); see certs/README.md"
+            exit 1
+          fi
+          cat /etc/ssl/certs/ca-certificates.crt certs/sslcom-tls-issuing-rsa-ca-r1.pem > "$RUNNER_TEMP/ca-bundle.pem"
+          echo "REQUESTS_CA_BUNDLE=$RUNNER_TEMP/ca-bundle.pem" >> "$GITHUB_ENV"
+          echo "CURL_CA_BUNDLE=$RUNNER_TEMP/ca-bundle.pem" >> "$GITHUB_ENV"
+
       # One source group per step, each with its own time limit and its own commit
       # straight after it. A source that hangs loses only its own step: what it did
       # write is already on the branch, and the run still ends red for the rest.
