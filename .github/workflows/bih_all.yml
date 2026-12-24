@@ -27,7 +27,11 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SMTP_SERVER: ${{ secrets.SMTP_SERVER }}
-    timeout-minutes: 15
+    # Backstop only. Every source below has its own step limit, so one degraded
+    # upstream costs its own dataset and its own few minutes, never the others.
+    # Sized from the last fully green run (14 Dec 2026, run #99: 2m15s total,
+    # 1m22s of it the updater) with wide headroom for a slow source.
+    timeout-minutes: 25
 
     steps:
       - name: Checkout repository
@@ -46,47 +50,123 @@ jobs:
       - name: Run offline tests
         run: python -m unittest discover -s tests -v
 
-      - name: Run BiH updater
-        run: |
-          python3 update_bih.py
-          python3 regional_prices.py
-          python3 current_gdp.py
+      # One source group per step, each with its own time limit and its own commit
+      # straight after it. A source that hangs loses only its own step: what it did
+      # write is already on the branch, and the run still ends red for the rest.
+      - name: Fetch core market data (NOS dispatch, flows, FX, BHAS, World Bank)
+        id: core
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python3 update_bih.py
         env:
           ENTSOE_API_TOKEN: ${{ secrets.ENTSOE_API_TOKEN }}
 
-      # NOS BiH 15-minute imbalance prices (public Excel files, no token). A failure turns the run red.
-      - name: Fetch NOS BiH 15-minute imbalance prices
-        run: python3 imbalance_feed.py
-
-      # NOS BiH extras: hourly imbalance view, reserve providers, register of balanced users, generation plan.
-      - name: Fetch NOS BiH extras
-        run: python3 nos_extras.py
-
-      # Good data is saved first, even if a later check fails.
-      - name: Commit and push updated files
+      - name: Commit core outputs
+        if: always()
         run: |
           git config user.name "BiH Energy Auto-Updater"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for f in bih_data.csv Generation_Monthly.csv change_log.csv status.json nos_hourly.csv flows_snapshots.csv regional_day_ahead_prices.csv regional_day_ahead_prices_hr_me.csv balancing_prices.csv current_gdp.csv nos_imbalance_15min.csv nos_imbalance_hourly.csv nos_reserve_providers.csv nos_balance_register.csv nos_generation_plan.csv balancing_prices_monthly.csv; do
+          for f in bih_data.csv Generation_Monthly.csv change_log.csv status.json nos_hourly.csv flows_snapshots.csv; do
             [ -f "$f" ] && git add "$f"
           done
           if git diff --staged --quiet; then
-            echo "No data changes this run."
-          else
-            git commit -m "chore(data): auto-update $(date -u +'%Y-%m-%d %H:%M')"
-            pushed=0
-            for attempt in 1 2 3 4 5 6; do
-              if git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }}; then pushed=1; break; fi
-              echo "Push attempt $attempt failed, retrying"; sleep $((attempt * 4))
-            done
-            [ "$pushed" = 1 ]
+            echo "No core changes this run."
+            exit 0
           fi
+          git commit -m "chore(data): core update $(date -u +'%Y-%m-%d %H:%M')"
+          pushed=0
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin ${{ github.ref_name }}
+            # -X ours: this run's freshly fetched files win over an older copy already on
+            # the branch, so re-running a job can never go red on a git conflict.
+            if git merge --no-edit -X ours FETCH_HEAD && git push origin HEAD:${{ github.ref_name }}; then pushed=1; break; fi
+            git merge --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed, retrying"; sleep $((attempt * 4))
+          done
+          [ "$pushed" = 1 ]
 
-      # Turns NOS failures and dataset failures into a red run.
-      - name: Fail the run if NOS or any dataset failed
+      - name: Fetch regional day-ahead prices
+        id: regional
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python3 regional_prices.py
+
+      - name: Fetch current-year GDP
+        id: gdp
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python3 current_gdp.py
+
+      - name: Commit regional price and GDP outputs
+        if: always()
+        run: |
+          git config user.name "BiH Energy Auto-Updater"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in regional_day_ahead_prices.csv regional_day_ahead_prices_hr_me.csv current_gdp.csv status.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if git diff --staged --quiet; then
+            echo "No regional or GDP changes this run."
+            exit 0
+          fi
+          git commit -m "chore(data): regional prices and GDP $(date -u +'%Y-%m-%d %H:%M')"
+          pushed=0
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin ${{ github.ref_name }}
+            if git merge --no-edit -X ours FETCH_HEAD && git push origin HEAD:${{ github.ref_name }}; then pushed=1; break; fi
+            git merge --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed, retrying"; sleep $((attempt * 4))
+          done
+          [ "$pushed" = 1 ]
+
+      # NOS BiH 15-minute imbalance prices (public Excel files, no token).
+      - name: Fetch NOS BiH 15-minute imbalance prices
+        id: imbalance
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python3 imbalance_feed.py
+
+      - name: Fetch NOS BiH extras
+        id: extras
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python3 nos_extras.py
+
+      - name: Commit NOS outputs
+        if: always()
+        run: |
+          git config user.name "BiH Energy Auto-Updater"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in nos_imbalance_15min.csv nos_imbalance_hourly.csv nos_reserve_providers.csv nos_balance_register.csv nos_generation_plan.csv balancing_prices.csv balancing_prices_monthly.csv status.json; do
+            [ -f "$f" ] && git add "$f"
+          done
+          if git diff --staged --quiet; then
+            echo "No NOS changes this run."
+            exit 0
+          fi
+          git commit -m "chore(data): NOS imbalance and extras $(date -u +'%Y-%m-%d %H:%M')"
+          pushed=0
+          for attempt in 1 2 3 4 5 6; do
+            git fetch origin ${{ github.ref_name }}
+            if git merge --no-edit -X ours FETCH_HEAD && git push origin HEAD:${{ github.ref_name }}; then pushed=1; break; fi
+            git merge --abort 2>/dev/null || true
+            echo "Push attempt $attempt failed, retrying"; sleep $((attempt * 4))
+          done
+          [ "$pushed" = 1 ]
+
+      # Red stays red: a dataset that did not come back OK fails the run, and so does a
+      # source step that was killed at its own limit before it could record anything.
+      - name: Fail the run if a source step or dataset failed
+        if: always()
+        env:
+          CORE_STEP: ${{ steps.core.outcome }}
+          REGIONAL_STEP: ${{ steps.regional.outcome }}
+          GDP_STEP: ${{ steps.gdp.outcome }}
+          IMBALANCE_STEP: ${{ steps.imbalance.outcome }}
+          EXTRAS_STEP: ${{ steps.extras.outcome }}
         run: |
           python3 - <<'PY'
-          import json, sys
+          import json, os, sys
           from pipeline_status import problems
           with open("status.json", encoding="utf-8") as f:
               status = json.load(f)
@@ -96,7 +176,11 @@ jobs:
           issues = problems(status)
           for issue in issues:
               print(f"::error::{issue}")
-          sys.exit(1 if issues else 0)
+          stuck = sorted(k[:-5].lower() for k, v in os.environ.items()
+                         if k.endswith("_STEP") and v != "success")
+          for name in stuck:
+              print(f"::error::{name}: step did not finish inside its time limit")
+          sys.exit(1 if (issues or stuck) else 0)
           PY
 
       - name: Send failure alert email
@@ -191,7 +275,11 @@ jobs:
             git commit -m "chore(entsoe): daily previous-day update ${{ matrix.leg }} $(date -u +'%Y-%m-%d %H:%M')"
             pushed=0
             for attempt in 1 2 3 4 5 6; do
-              if git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }}; then pushed=1; break; fi
+              git fetch origin ${{ github.ref_name }}
+              # -X ours: this run's freshly fetched files win over an older copy already on
+              # the branch, so re-running a job can never go red on a git conflict.
+              if git merge --no-edit -X ours FETCH_HEAD && git push origin HEAD:${{ github.ref_name }}; then pushed=1; break; fi
+              git merge --abort 2>/dev/null || true
               echo "Push attempt $attempt failed, retrying"; sleep $((attempt * 4))
             done
             [ "$pushed" = 1 ]
@@ -249,7 +337,11 @@ jobs:
             git commit -m "chore(entsoe): daily actuals update $(date -u +'%Y-%m-%d %H:%M')"
             pushed=0
             for attempt in 1 2 3 4 5 6; do
-              if git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }}; then pushed=1; break; fi
+              git fetch origin ${{ github.ref_name }}
+              # -X ours: this run's freshly fetched files win over an older copy already on
+              # the branch, so re-running a job can never go red on a git conflict.
+              if git merge --no-edit -X ours FETCH_HEAD && git push origin HEAD:${{ github.ref_name }}; then pushed=1; break; fi
+              git merge --abort 2>/dev/null || true
               echo "Push attempt $attempt failed, retrying"; sleep $((attempt * 4))
             done
             [ "$pushed" = 1 ]
@@ -282,7 +374,11 @@ jobs:
             git commit -m "chore(flows): refresh31delivery days"
             pushed=0
             for attempt in 1 2 3 4 5 6; do
-              if git pull --rebase --autostash origin ${{ github.ref_name }} && git push origin HEAD:${{ github.ref_name }}; then pushed=1; break; fi
+              git fetch origin ${{ github.ref_name }}
+              # -X ours: this run's freshly fetched files win over an older copy already on
+              # the branch, so re-running a job can never go red on a git conflict.
+              if git merge --no-edit -X ours FETCH_HEAD && git push origin HEAD:${{ github.ref_name }}; then pushed=1; break; fi
+              git merge --abort 2>/dev/null || true
               echo "Push attempt $attempt failed, retrying"; sleep $((attempt * 4))
             done
             [ "$pushed" = 1 ]
