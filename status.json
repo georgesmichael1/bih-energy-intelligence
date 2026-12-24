@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "run_finished_at": "2026-12-24T09:58:43+00:00",
+  "run_finished_at": "2026-12-24T09:58:50+00:00",
   "last_verified_date": "24 Nov 2026",
   "last_verified_date_is_legacy": true,
   "verification_note": "No whole-master verification performed; use dataset_details.",
@@ -46,7 +46,13 @@
     "price_rs": "FAILED: FAILED: Today auction retrieval/validation failed: ValueError; cached rows not confirmed current",
     "price_hr": "FAILED: FAILED: Today auction retrieval/validation failed: ValueError; cached rows not confirmed current",
     "price_me": "FAILED: FAILED: Today auction retrieval/validation failed: ValueError; cached rows not confirmed current",
-    "current_gdp": "OK"
+    "current_gdp": "OK",
+    "nos_imbalance_15min": "FAILED: FAILED: Saved data retained; SSLError: HTTPSConnectionPool(host='www.nosbih.ba', port=443): Max retries exceeded with url: /files/balansno/cijena/mjeseci/202611-en-imbalance-price.xlsx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))",
+    "nos_imbalance_hourly": "OK",
+    "nos_reserve_providers": "FAILED: FAILED: Saved data retained; CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+    "nos_balance_register": "FAILED: FAILED: Saved data retained; CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+    "nos_generation_plan": "FAILED: FAILED: Saved data retained; CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+    "balancing_prices_monthly": "FAILED: FAILED: Saved data retained; CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details."
   },
   "dataset_details": {
     "balancing": {
@@ -273,6 +279,56 @@
       "source_modified": "2026-10-08 14:43:33",
       "source": "https://www.imf.org/external/datamapper/api/v2/NGDPD",
       "last_success_at": "2026-12-24T09:58:43+00:00"
+    },
+    "nos_imbalance_15min": {
+      "state": "FAILED",
+      "checked_at": "2026-12-24T09:58:46+00:00",
+      "last_attempt_at": "2026-12-24T09:58:46+00:00",
+      "detail": "Saved data retained; SSLError: HTTPSConnectionPool(host='www.nosbih.ba', port=443): Max retries exceeded with url: /files/balansno/cijena/mjeseci/202611-en-imbalance-price.xlsx (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1018)')))",
+      "source": "https://www.nosbih.ba/en/trziste/balansno-trziste/cijene-debalansa/",
+      "last_success_at": null
+    },
+    "nos_imbalance_hourly": {
+      "state": "OK",
+      "checked_at": "2026-12-24T09:58:47+00:00",
+      "last_attempt_at": "2026-12-24T09:58:47+00:00",
+      "detail": "Hourly activated aFRR/mFRR energy (sum) and imbalance prices (mean of the 15-minute prices), EUR/MWh, last 60 days. FCR is not published per hour.",
+      "first_date": "2026-10-15",
+      "latest_date": "2026-12-13",
+      "rows": 1439,
+      "last_success_at": "2026-12-24T09:58:47+00:00"
+    },
+    "nos_reserve_providers": {
+      "state": "FAILED",
+      "checked_at": "2026-12-24T09:58:48+00:00",
+      "last_attempt_at": "2026-12-24T09:58:48+00:00",
+      "detail": "Saved data retained; CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+      "source": "https://www.nosbih.ba/en/trziste/balansno-trziste/izvjestaji-o-balansnom-trzistu/",
+      "last_success_at": null
+    },
+    "nos_balance_register": {
+      "state": "FAILED",
+      "checked_at": "2026-12-24T09:58:48+00:00",
+      "last_attempt_at": "2026-12-24T09:58:48+00:00",
+      "detail": "Saved data retained; CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+      "source": "https://www.nosbih.ba/en/dokumenti/registri/bilansirani-korisnici/",
+      "last_success_at": null
+    },
+    "nos_generation_plan": {
+      "state": "FAILED",
+      "checked_at": "2026-12-24T09:58:49+00:00",
+      "last_attempt_at": "2026-12-24T09:58:49+00:00",
+      "detail": "Saved data retained; CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+      "source": "https://www.nosbih.ba/en/dokumenti/planovi/",
+      "last_success_at": null
+    },
+    "balancing_prices_monthly": {
+      "state": "FAILED",
+      "checked_at": "2026-12-24T09:58:50+00:00",
+      "last_attempt_at": "2026-12-24T09:58:50+00:00",
+      "detail": "Saved data retained; CertificateVerifyError: Failed to perform, curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20). See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
+      "source": "https://www.nosbih.ba/en/trziste/balansno-trziste/izvjestaji-o-balansnom-trzistu/",
+      "last_success_at": null
     }
   }
 }
