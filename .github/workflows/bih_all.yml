@@ -30,8 +30,9 @@ jobs:
     # Backstop only. Every source below has its own step limit, so one degraded
     # upstream costs its own dataset and its own few minutes, never the others.
     # Sized from the last fully green run (14 Dec 2026, run #99: 2m15s total,
-    # 1m22s of it the updater) with wide headroom for a slow source.
-    timeout-minutes: 25
+    # 1m22s of it the updater) with wide headroom for a slow source. The sum of the
+    # step limits plus setup is about 30 minutes, so this sits just above it.
+    timeout-minutes: 35
 
     steps:
       - name: Checkout repository
@@ -112,7 +113,7 @@ jobs:
       - name: Fetch regional day-ahead prices
         id: regional
         continue-on-error: true
-        timeout-minutes: 4
+        timeout-minutes: 10
         run: python3 regional_prices.py
         env:
           ENTSOE_API_TOKEN: ${{ secrets.ENTSOE_API_TOKEN }}
