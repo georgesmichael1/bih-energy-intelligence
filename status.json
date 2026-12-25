@@ -30,7 +30,8 @@
     "worldbank": "OK",
     "nos": "OK",
     "dam": "FAILED: UNVERIFIED: Legacy positional price parser disabled for publication",
-    "flows": "OK"
+    "flows": "OK",
+    "current_gdp": "OK"
   },
   "dataset_details": {
     "balancing": {
@@ -158,6 +159,19 @@
       "flows_last_attempt_at": "2026-12-25T09:58+01:00",
       "flows_last_successful_fetch_at": "2026-12-25T09:58+01:00",
       "last_success_at": "2026-12-25T08:58:15+00:00"
+    },
+    "current_gdp": {
+      "state": "OK",
+      "checked_at": "2026-12-25T09:02:30+00:00",
+      "last_attempt_at": "2026-12-25T09:02:30+00:00",
+      "detail": "Annual nominal GDP, current-year IMF forecast/estimate, not a real-time observation",
+      "year": 2026,
+      "value_usd_billions": 37.264,
+      "classification": "IMF forecast",
+      "vintage": "World Economic Outlook (October 2026)",
+      "source_modified": "2026-10-08 14:43:33",
+      "source": "https://www.imf.org/external/datamapper/api/v2/NGDPD",
+      "last_success_at": "2026-12-25T09:02:30+00:00"
     }
   }
 }
