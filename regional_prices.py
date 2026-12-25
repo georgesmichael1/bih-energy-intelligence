@@ -295,7 +295,7 @@ def update_regional_prices(csv_path="regional_day_ahead_prices.csv", session=Non
                 # text is the diagnosis (wrong boundaries, a gap, an unreadable curve). Request
                 # exceptions can carry the full URL, so their text is dropped; the token is
                 # redacted anyway in case a message ever echoes it.
-                message = str(exc).replace(token, "[redacted]")[:160] if isinstance(exc, ValueError) else ""
+                message = (str(exc).replace(token, "[redacted]") if token else str(exc))[:160] if isinstance(exc, ValueError) else ""
                 record("price_" + market.lower(), "FAILED", market=market, source=source,
                        detail="Today auction retrieval/validation failed: " + type(exc).__name__ + (": " + message if message else "") + "; cached rows not confirmed current")
     finally:
