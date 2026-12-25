@@ -114,6 +114,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 4
         run: python3 regional_prices.py
+        env:
+          ENTSOE_API_TOKEN: ${{ secrets.ENTSOE_API_TOKEN }}
 
       - name: Fetch current-year GDP
         id: gdp
