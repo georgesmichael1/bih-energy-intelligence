@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "run_finished_at": "2026-12-26T00:55:36+00:00",
+  "run_finished_at": "2026-12-26T00:56:53+00:00",
   "last_verified_date": "24 Nov 2026",
   "last_verified_date_is_legacy": true,
   "verification_note": "No whole-master verification performed; use dataset_details.",
@@ -29,8 +29,13 @@
     "bhas": "FAILED: FAILED: BHAS page unreachable: ConnectTimeout",
     "worldbank": "OK",
     "nos": "OK",
-    "dam": "FAILED: UNVERIFIED: Legacy positional price parser disabled for publication",
-    "flows": "OK"
+    "dam": "OK",
+    "flows": "OK",
+    "price_hu": "OK",
+    "price_rs": "OK",
+    "price_hr": "OK",
+    "price_me": "OK",
+    "current_gdp": "OK"
   },
   "dataset_details": {
     "balancing": {
@@ -139,11 +144,20 @@
       "last_success_at": "2026-12-26T00:55:35+00:00"
     },
     "dam": {
-      "state": "UNVERIFIED",
-      "checked_at": "2026-12-26T00:55:35+00:00",
-      "last_attempt_at": "2026-12-26T00:55:35+00:00",
-      "detail": "Legacy positional price parser disabled for publication",
-      "last_success_at": "2026-12-25T20:50:58+00:00"
+      "state": "OK",
+      "checked_at": "2026-12-26T00:56:53+00:00",
+      "last_attempt_at": "2026-12-26T00:56:53+00:00",
+      "detail": "Today's RS/HU/HR/ME auction curves validated; 31-day window complete",
+      "markets": [
+        "HU",
+        "RS",
+        "HR",
+        "ME"
+      ],
+      "product": "DAY_AHEAD",
+      "csv": "regional_day_ahead_prices.csv",
+      "not_bosnia_tariff": true,
+      "last_success_at": "2026-12-26T00:56:53+00:00"
     },
     "flows": {
       "state": "OK",
@@ -158,6 +172,115 @@
       "flows_last_attempt_at": "2026-12-26T01:55+01:00",
       "flows_last_successful_fetch_at": "2026-12-26T01:55+01:00",
       "last_success_at": "2026-12-26T00:55:36+00:00"
+    },
+    "price_hu": {
+      "state": "OK",
+      "checked_at": "2026-12-26T00:56:07+00:00",
+      "last_attempt_at": "2026-12-26T00:56:07+00:00",
+      "detail": "Today's complete auction curve fetched at run time; not instant intraday",
+      "market": "HU",
+      "product": "DAY_AHEAD",
+      "source": "https://web-api.tp.entsoe.eu/api",
+      "delivery_days": [
+        "2026-12-26"
+      ],
+      "intervals": 96,
+      "fetched_at": "2026-12-26T00:55:37.929557+00:00",
+      "recovered_days": [],
+      "source_no_data_days": [],
+      "verified_source_gaps": [],
+      "unavailable_reasons": {},
+      "attempted_days": [],
+      "deferred_days": [],
+      "incomplete_days_remaining": [],
+      "resolution_note": "ENTSO-E interval grid; RS hourly auction may repeat across quarter-hours",
+      "last_successful_fetch_at": "2026-12-26T00:55:37.929557+00:00",
+      "last_success_at": "2026-12-26T00:56:07+00:00"
+    },
+    "price_rs": {
+      "state": "OK",
+      "checked_at": "2026-12-26T00:56:24+00:00",
+      "last_attempt_at": "2026-12-26T00:56:24+00:00",
+      "detail": "Today's complete auction curve fetched at run time; not instant intraday",
+      "market": "RS",
+      "product": "DAY_AHEAD",
+      "source": "https://web-api.tp.entsoe.eu/api",
+      "delivery_days": [
+        "2026-12-26"
+      ],
+      "intervals": 96,
+      "fetched_at": "2026-12-26T00:55:37.929557+00:00",
+      "recovered_days": [],
+      "source_no_data_days": [],
+      "verified_source_gaps": [],
+      "unavailable_reasons": {},
+      "attempted_days": [],
+      "deferred_days": [],
+      "incomplete_days_remaining": [],
+      "resolution_note": "ENTSO-E interval grid; RS hourly auction may repeat across quarter-hours",
+      "last_successful_fetch_at": "2026-12-26T00:55:37.929557+00:00",
+      "last_success_at": "2026-12-26T00:56:24+00:00"
+    },
+    "price_hr": {
+      "state": "OK",
+      "checked_at": "2026-12-26T00:56:38+00:00",
+      "last_attempt_at": "2026-12-26T00:56:38+00:00",
+      "detail": "Today's complete auction curve fetched at run time; not instant intraday",
+      "market": "HR",
+      "product": "DAY_AHEAD",
+      "source": "https://web-api.tp.entsoe.eu/api",
+      "delivery_days": [
+        "2026-12-26"
+      ],
+      "intervals": 96,
+      "fetched_at": "2026-12-26T00:55:37.929557+00:00",
+      "recovered_days": [],
+      "source_no_data_days": [],
+      "verified_source_gaps": [],
+      "unavailable_reasons": {},
+      "attempted_days": [],
+      "deferred_days": [],
+      "incomplete_days_remaining": [],
+      "resolution_note": "ENTSO-E interval grid; RS hourly auction may repeat across quarter-hours",
+      "last_successful_fetch_at": "2026-12-26T00:55:37.929557+00:00",
+      "last_success_at": "2026-12-26T00:56:38+00:00"
+    },
+    "price_me": {
+      "state": "OK",
+      "checked_at": "2026-12-26T00:56:53+00:00",
+      "last_attempt_at": "2026-12-26T00:56:53+00:00",
+      "detail": "Today's complete auction curve fetched at run time; not instant intraday",
+      "market": "ME",
+      "product": "DAY_AHEAD",
+      "source": "https://web-api.tp.entsoe.eu/api",
+      "delivery_days": [
+        "2026-12-26"
+      ],
+      "intervals": 24,
+      "fetched_at": "2026-12-26T00:55:37.929557+00:00",
+      "recovered_days": [],
+      "source_no_data_days": [],
+      "verified_source_gaps": [],
+      "unavailable_reasons": {},
+      "attempted_days": [],
+      "deferred_days": [],
+      "incomplete_days_remaining": [],
+      "resolution_note": "ENTSO-E interval grid; RS hourly auction may repeat across quarter-hours",
+      "last_successful_fetch_at": "2026-12-26T00:55:37.929557+00:00",
+      "last_success_at": "2026-12-26T00:56:53+00:00"
+    },
+    "current_gdp": {
+      "state": "OK",
+      "checked_at": "2026-12-26T00:56:54+00:00",
+      "last_attempt_at": "2026-12-26T00:56:54+00:00",
+      "detail": "Annual nominal GDP, current-year IMF forecast/estimate, not a real-time observation",
+      "year": 2026,
+      "value_usd_billions": 37.264,
+      "classification": "IMF forecast",
+      "vintage": "World Economic Outlook (October 2026)",
+      "source_modified": "2026-10-08 14:43:33",
+      "source": "https://www.imf.org/external/datamapper/api/v2/NGDPD",
+      "last_success_at": "2026-12-26T00:56:54+00:00"
     }
   }
 }
