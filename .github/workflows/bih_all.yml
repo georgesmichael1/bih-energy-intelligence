@@ -4,10 +4,6 @@ name: BiH All Updates (3 jobs in parallel)
 # so the timings are the same as before: daily update every 30 min, ENTSO-E daily 02:30 UTC,
 # physical flows daily 03:17 UTC. A manual run starts all three jobs.
 on:
-  schedule:
-    - cron: '*/30 * * * *'
-    - cron: '30 2 * * *'
-    - cron: '17 3 * * *'
   workflow_dispatch:
     inputs:
       workers:
